@@ -1,0 +1,193 @@
+"""Build `v24_outproj_local_fla.so` (0-RPATH, 0 direct libruntime.so):
+  Weapon #20 — Pure-AIC Streaming FullLoadA + Resident Hardware-BT FP32 Bias OutProj_local:
+    - run_fla_b2  : Streaming FullLoadA (256 KiB L1A) + 2-stage L1B (128 KiB) + 8 KiB Resident Bias (392 KiB L1)
+    - run_fla_b3  : Streaming FullLoadA (256 KiB L1A) + 3-stage L1B (192 KiB) + 8 KiB Resident Bias (456 KiB L1)
+    - run_po_bias : Control reference (CATLASS PingpongBias / Preload, K_L1=256)
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import importlib.util
+import json
+import os
+import platform
+import shlex
+import shutil
+import subprocess
+import sysconfig
+import tempfile
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+DEFAULT_OUT = HERE / "build" / "v24_outproj_local_fla.so"
+
+
+def find_bisheng() -> Path:
+    candidates = [
+        os.environ.get("BISHENG"),
+        shutil.which("bisheng"),
+        *(Path(p) / "bin/bisheng" for key in ("ASCEND_HOME_PATH", "ASCEND_TOOLKIT_HOME") if (p := os.environ.get(key))),
+        Path("/usr/local/Ascend/cann/bin/bisheng"),
+        Path("/usr/local/Ascend/ascend-toolkit/latest/bin/bisheng"),
+        *sorted(Path("/usr/local/Ascend").glob("cann*/bin/bisheng"), reverse=True),
+    ]
+    for cand in candidates:
+        if cand and Path(cand).is_file() and os.access(cand, os.X_OK):
+            return Path(cand).resolve()
+    raise RuntimeError("bisheng compiler not found")
+
+
+def find_cann_root(compiler: Path) -> Path:
+    for cand in (os.environ.get("ASCEND_HOME_PATH"), os.environ.get("ASCEND_TOOLKIT_HOME"), *compiler.parents):
+        if cand and ((Path(cand) / "toolkit/toolchain/hcc/bin").is_dir() or (Path(cand) / "aarch64-linux/tikcpp").is_dir()):
+            return Path(cand).resolve()
+    return Path(os.environ.get("ASCEND_HOME_PATH", compiler.parents[1])).resolve()
+
+
+def find_catlass_include(explicit: str | None = None) -> Path:
+    env_paths = [explicit, os.environ.get("V18_CATLASS_INCLUDE"), os.environ.get("H3_CATLASS_INCLUDE")]
+    rel_paths = [Path("catlass/include"), Path("include"), Path("catlass_ref/include")]
+    candidates: list[Path] = [Path(p) for p in env_paths if p]
+    for base in (
+        HERE,
+        *HERE.parents,
+        Path("/tmp/v19_moe_v3"),
+        Path("/tmp/v18_catlass_moe"),
+        Path("/tmp/v18_catlass_moe_v2"),
+        Path("/mnt/workspace"),
+        Path("/mnt/workspace/catlass"),
+    ):
+        for rel in rel_paths:
+            candidates.append(base / rel)
+    for cand in candidates:
+        inc = cand.expanduser().resolve()
+        if (
+            (inc / "catlass/catlass.hpp").is_file()
+            and (inc / "catlass/gemm/block/block_mmad_pingpong_bias.hpp").is_file()
+            and (inc / "catlass/gemm/block/block_mmad_preload.hpp").is_file()
+        ):
+            return inc
+    raise RuntimeError("CATLASS headers not found; set V18_CATLASS_INCLUDE")
+
+
+def _run(cmd: list[str], *, verbose: bool) -> None:
+    if verbose:
+        print(shlex.join(cmd), flush=True)
+    proc = subprocess.run(cmd, check=False, capture_output=True, text=True)
+    if proc.returncode != 0:
+        raise RuntimeError(
+            f"Command failed (rc={proc.returncode}):\n{shlex.join(cmd)}\n"
+            f"--- stdout ---\n{proc.stdout}\n--- stderr ---\n{proc.stderr}"
+        )
+
+
+def check_elf(so_path: Path) -> None:
+    readelf = shutil.which("readelf")
+    if not readelf:
+        return
+    out = subprocess.check_output([readelf, "-d", str(so_path)], text=True)
+    if "RPATH" in out or "RUNPATH" in out:
+        raise RuntimeError(f"Unexpected RPATH/RUNPATH entry in {so_path}")
+
+
+def build_extension(
+    *,
+    out_path: Path = DEFAULT_OUT,
+    catlass_include: str | None = None,
+    jobs: int = 2,
+    verbose: bool = False,
+) -> Path:
+    import torch
+
+    npu_spec = importlib.util.find_spec("torch_npu")
+    if npu_spec is None or npu_spec.origin is None:
+        raise RuntimeError("torch_npu is required")
+
+    compiler = find_bisheng()
+    root = find_cann_root(compiler)
+    inc_catlass = find_catlass_include(catlass_include)
+    arch_dir = root / f"{platform.machine()}-linux"
+    runtime_dir = Path(os.environ.get("ASCEND_HOME_PATH", root)).resolve()
+    torch_dir = Path(torch.__file__).resolve().parent
+    npu_dir = Path(npu_spec.origin).resolve().parent
+    abi = int(torch._C._GLIBCXX_USE_CXX11_ABI)
+    gxx = shutil.which("g++") or "g++"
+
+    dev_headers = [
+        HERE, inc_catlass,
+        arch_dir / "tikcpp/tikcfw", arch_dir / "tikcpp/tikcfw/impl", arch_dir / "tikcpp/tikcfw/interface",
+        arch_dir / "tikcpp/include", root / "compiler/tikcpp/include",
+        arch_dir / "ascendc/include/basic_api", arch_dir / "ascendc/include/basic_api/impl",
+        arch_dir / "ascendc/include/basic_api/interface", arch_dir / "ascendc/include/high_level_api",
+        arch_dir / "asc/include", root / "include", root / "pkg_inc", root / "pkg_inc/profiling",
+        root / "runtime/include", root / "include/experiment/runtime", runtime_dir / "include",
+    ]
+    host_headers = [
+        Path(sysconfig.get_path("include")), torch_dir / "include",
+        torch_dir / "include/torch/csrc/api/include", npu_dir / "include", *dev_headers,
+    ]
+    lib_dirs = [
+        runtime_dir / "lib64", arch_dir / "lib64", root / "compiler/lib64",
+        root / "lib64", torch_dir / "lib", npu_dir / "lib",
+    ]
+    common = ["-O2", "-fPIC", "-std=c++17", f"-D_GLIBCXX_USE_CXX11_ABI={abi}"]
+    asc = [str(compiler), "--npu-arch=dav-2201", "-DCATLASS_ARCH=2201"]
+
+    out_path = out_path.expanduser().resolve()
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix=".v24-ol-", dir=out_path.parent) as tmp:
+        d = Path(tmp)
+        dev_inc = [f"-I{p}" for p in dev_headers if p.is_dir()]
+        host_inc = [f"-I{p}" for p in host_headers if p.is_dir()]
+        libs = [f"-L{p}" for p in lib_dirs if p.is_dir()]
+
+        targets = [
+            ("ol_fla_b2.o", "v24_outproj_local_fla_dev.cpp", ["-DV24_OUTPROJ_LOCAL_VARIANT=0"]),
+            ("ol_fla_b3.o", "v24_outproj_local_fla_dev.cpp", ["-DV24_OUTPROJ_LOCAL_VARIANT=1"]),
+            ("ol_po_bias.o", "v24_outproj_local_fla_dev.cpp", ["-DV24_OUTPROJ_LOCAL_VARIANT=2"]),
+        ]
+        objs = [str(d / t[0]) for t in targets] + [str(d / "host.o")]
+        cmds = [
+            [*asc, "-x", "asc", *common, *extra, *dev_inc, "-c", str(HERE / src), "-o", str(d / out_o)]
+            for out_o, src, extra in targets
+        ]
+        cmds.append([gxx, *common, *host_inc, "-c", str(HERE / "v24_outproj_local_fla_host.cpp"), "-o", str(d / "host.o")])
+
+        with ThreadPoolExecutor(max_workers=max(1, jobs)) as pool:
+            list(pool.map(lambda c: _run(c, verbose=verbose), cmds))
+
+        staged = d / out_path.name
+        _run([
+            str(compiler), "--npu-arch=dav-2201", "-shared", "-Wl,--as-needed",
+            *objs, *libs,
+            "-ldl", "-lascendcl", "-ltorch", "-ltorch_cpu", "-lc10", "-ltorch_npu",
+            "-o", str(staged),
+        ], verbose=verbose)
+        check_elf(staged)
+        staged.replace(out_path)
+
+    sha = hashlib.sha256(out_path.read_bytes()).hexdigest()[:12]
+    manifest = {
+        "so": str(out_path),
+        "sha": sha,
+        "ops": ["run_fla_b2", "run_fla_b3", "run_po_bias"],
+    }
+    (out_path.parent / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+    print(f"BUILT OK: {out_path} ({out_path.stat().st_size:,} B, sha={sha}, ABI={abi}, ZERO_RPATH_OK)", flush=True)
+    return out_path
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", type=Path, default=DEFAULT_OUT)
+    ap.add_argument("--catlass-include", type=str, default=None)
+    ap.add_argument("--jobs", type=int, default=2)
+    ap.add_argument("--verbose", action="store_true")
+    args = ap.parse_args()
+    build_extension(out_path=args.out, catlass_include=args.catlass_include, jobs=args.jobs, verbose=args.verbose)
+
+
+if __name__ == "__main__":
+    main()

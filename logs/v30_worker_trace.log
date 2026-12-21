@@ -1,0 +1,159 @@
+[22:41:24 pid=1242866] [sitecustomize] patched vllm.entrypoints.openai.api_server /health (routes=0, model=lingbot-video-moe-dmd-30b-a3b)
+[22:41:24 pid=1242866] [sitecustomize] patched serving_video.count_mp4_frames with exact ISO-BMFF stsz parser
+[22:41:25 pid=1242866] [sitecustomize] patched vllm_omni.entrypoints.openai.api_server /health (routes=0, model=lingbot-video-moe-dmd-30b-a3b)
+[22:41:25 pid=1242866] [sitecustomize] patched vllm_omni.diffusion.models.lingbot_video.pipeline_lingbot_video -> True
+[22:41:26 pid=1242866] [sitecustomize] tight /dev/shm (total=64 MiB, free=63 MiB, role=broadcast): sized MessageQueue to 2x2 MiB
+[22:41:35 pid=1242892] worker_init_start gpu_id=0
+[22:41:35 pid=1242892] [sitecustomize] tight /dev/shm (total=64 MiB, free=63 MiB, role=result_r0): sized MessageQueue to 2x16 MiB
+[22:41:35 pid=1242893] worker_init_start gpu_id=1
+[22:41:35 pid=1242893] [sitecustomize] tight /dev/shm (total=64 MiB, free=63 MiB, role=result_r1): sized MessageQueue to 2x2 MiB
+[22:41:39 pid=1242893] [sitecustomize] patched vllm_omni.diffusion.models.lingbot_video.pipeline_lingbot_video -> True
+[22:41:39 pid=1242892] [sitecustomize] patched vllm_omni.diffusion.models.lingbot_video.pipeline_lingbot_video -> True
+[22:41:39 pid=1242893] plugin_init_start rank=1 local_rank=1 model=/mnt/workspace/lingbot_video_comp/models/lingbot-video-moe-dmd-30b-a3b
+[22:41:39 pid=1242892] plugin_init_start rank=0 local_rank=0 model=/mnt/workspace/lingbot_video_comp/models/lingbot-video-moe-dmd-30b-a3b
+[22:41:39 pid=1242893] R1 load_start dev=npu:1 ws=2 model=/mnt/workspace/lingbot_video_comp/models/lingbot-video-moe-dmd-30b-a3b
+[22:41:39 pid=1242892] R0 load_start dev=npu:0 ws=2 model=/mnt/workspace/lingbot_video_comp/models/lingbot-video-moe-dmd-30b-a3b
+[22:41:43 pid=1242892] R0 qwen_ok in 3.7s crop=140 on_cpu=False
+[22:41:43 pid=1242892] attn_w8_laser OK qk=bfloat16 scale=4.0 diff=0.00098
+[22:41:43 pid=1242892] attn_w7_fa1_lse OK diff=0.00329
+[22:41:49 pid=1242892] triton_probe(all) OK dit=True laser=True halfrope=True vae=True ep2=True on npu:0
+[22:41:53 pid=1242892] R0 p2p_out_probe OK mode=a2a peer=1
+[22:41:53 pid=1242893] R1 p2p_out_probe OK mode=a2a peer=0
+[22:41:53 pid=1242892] R0 v102_affine_bound=True v108_bt_bound=True v_shift=5.25 k_shift=3.0 q_shift=3.0
+[22:41:53 pid=1242892] R0 v15_laser_l1d OK out2d=True max=0.000488 mean=0.0000000 poison=0.000000
+[22:41:53 pid=1242893] R1 v102_affine_bound=True v108_bt_bound=True v_shift=5.25 k_shift=3.0 q_shift=3.0
+[22:41:53 pid=1242893] R1 v15_laser_l1d OK out2d=True max=0.000488 mean=0.0000000 poison=0.000000
+[22:41:54 pid=1242892] R0 v102_affine_long_probe ok=True m={'s_fa': 49408, 'pad': 195, 'out_scale': 4.0, 'q_shift': 3.0, 'v_shift': 5.25, 'k_shift': 3.0, 'beta_const': 48.0, 'bt_mode': True, 'ok': True, 'finite': True, 'poison_diff': 0.0, 'v0_max': 0.007568359375, 'cos_fp32': 0.9993804693222046, 'max_fp32': 0.02561774104833603, 'cos_unsh': 0.9993851184844971, 'max_unsh': 0.025390625}
+[22:41:54 pid=1242893] R1 v102_affine_long_probe ok=True m={'s_fa': 49408, 'pad': 195, 'out_scale': 4.0, 'q_shift': 3.0, 'v_shift': 5.25, 'k_shift': 3.0, 'beta_const': 48.0, 'bt_mode': True, 'ok': True, 'finite': True, 'poison_diff': 0.0, 'v0_max': 0.007568359375, 'cos_fp32': 0.9993804693222046, 'max_fp32': 0.02561774104833603, 'cos_unsh': 0.9993851184844971, 'max_unsh': 0.025390625}
+[22:41:54 pid=1242893] R1 v18_ep2 laser=True qk=scale1 ep2=[] aic=20 ws=108M
+[22:41:54 pid=1242892] R0 v18_ep2 laser=True qk=scale1 ep2=[] aic=20 ws=108M
+[22:41:54 pid=1242893] R1 triton_dit=True attn=fa_bnsd w8_laser=True v15_laser=True(2d=True) v15_b1=False(km=False) w10_hr=True w10_p2p=True(a2a)
+[22:41:54 pid=1242892] R0 triton_dit=True attn=fa_bnsd w8_laser=True v15_laser=True(2d=True) v15_b1=False(km=False) w10_hr=True w10_p2p=True(a2a)
+[22:42:52 pid=1242893] R1 dit_ok in 72.8s
+[22:42:52 pid=1242892] R0 dit_ok in 69.8s
+[22:42:53 pid=1242893] R1 vae_turbo v2=True v3=True chunk_t=10 halo=4
+[22:42:53 pid=1242892] R0 vae_turbo v2=True v3=True chunk_t=10 halo=4
+[22:42:53 pid=1242893] R1 vae_ok mode=2die_bf16
+[22:42:53 pid=1242892] R0 vae_ok mode=2die_bf16
+[22:42:53 pid=1242893] R1 READY in 74.3s hbm=31.49/61.28GiB w8_laser=True w10_hr=True w10_p2p=True w10_agqkv=True w11_a2s=True w11_moe=True w12_moe3=True w13_ep2=True(sw=True) w17_unp=False(a2a)
+[22:42:53 pid=1242892] R0 READY in 74.3s hbm=39.58/61.27GiB w8_laser=True w10_hr=True w10_p2p=True w10_agqkv=True w11_a2s=True w11_moe=True w12_moe3=True w13_ep2=True(sw=True) w17_unp=False(a2a)
+[22:42:53 pid=1242892] R0 v25_moe_super probe ok=True cos=0.999991 n_nz=0 cfg=(router=v88_k128_resb4 route=v24_gmm1_partial_a_l1.index_route_v33 g1=merged_v60:v60_gmm1_dualsrc_merged_m.gmm1_dualsrc_merged(ep=0) g2=serial:v24_gmm2_colsplit_gather8.gmm2_preload_ord_range(nb=5,s=2) g8=v24_gmm2_colsplit_gather8.gather8_cols sh=after_router/defer_post2(dec=1) out_c=1(p2=1) uc_g8=1 lpt=0 aic=20 ws=42M strict=1)
+[22:42:53 pid=1242893] R1 v25_moe_super probe ok=True cos=0.999991 n_nz=0 cfg=(router=v88_k128_resb4 route=v24_gmm1_partial_a_l1.index_route_v33 g1=merged_v60:v60_gmm1_dualsrc_merged_m.gmm1_dualsrc_merged(ep=0) g2=serial:v24_gmm2_colsplit_gather8.gmm2_preload_ord_range(nb=5,s=2) g8=v24_gmm2_colsplit_gather8.gather8_cols sh=after_router/defer_post2(dec=1) out_c=1(p2=1) uc_g8=1 lpt=0 aic=20 ws=42M strict=1)
+[22:42:53 pid=1242892] R0 V36_SHDN_ISOLATE_WS=1 active (forcing ShDn_v2 self.ws)
+[22:42:53 pid=1242893] R1 V36_SHDN_ISOLATE_WS=1 active (forcing ShDn_v2 self.ws)
+[22:42:53 pid=1242892] R0 v21_event_pool=LayerEventPool(ring=4)
+[22:42:53 pid=1242893] R1 v21_event_pool=LayerEventPool(ring=4)
+[22:42:56 pid=1242892] R0 v21_moe_upgrades r47=True r48=True r49a=True aic=20
+[22:42:56 pid=1242893] R1 v21_moe_upgrades r47=True r48=True r49a=True aic=20
+[22:42:56 pid=1242893] R1 v21_dense45 ok=True so=v45_dense_mix_balanced_mtail.so
+[22:42:56 pid=1242892] R0 v21_dense45 ok=True so=v45_dense_mix_balanced_mtail.so
+[22:42:57 pid=1242893] R1 v22_dense86 ok=True arm=resa ol_b3=1
+[22:42:57 pid=1242892] R0 v22_dense86 ok=True arm=resa ol_b3=1
+[22:42:57 pid=1242892] R0 v109a_gmm1_bf16ring ok=True arm=bf16ring_g4_idxp
+[22:42:57 pid=1242893] R1 v109a_gmm1_bf16ring ok=True arm=bf16ring_g4_idxp
+[22:42:57 pid=1242893] R1 v114_ultra_route ok=True arm=3k_packed
+[22:42:57 pid=1242892] R0 v114_ultra_route ok=True arm=3k_packed
+[22:42:57 pid=1242892] R0 v115_gmm2_merged ok=True sched=3launch rb=0.72 ra=0.625
+[22:42:57 pid=1242893] R1 v115_gmm2_merged ok=True sched=3launch rb=0.72 ra=0.625
+[22:42:57 pid=1242893] R1 v124_qkv_smoke_probe OK aic=20
+[22:42:57 pid=1242892] R0 v124_qkv_smoke_probe OK aic=20
+[22:42:57 pid=1242893] R1 v124_qkv_apex ACTIVE arm=ctrl_k256_c1_bs comm=p2p1 kvc=2 aic=20 q_shift=3.0 k_shift=3.0 v_shift=5.25 beta_const=48.0 qk_pow2=1.0 policy=loc(uc_x=0,kvc=2)|peer(uc_x=0,kvc=2)
+[22:42:57 pid=1242892] R0 v124_qkv_apex ACTIVE arm=ctrl_k256_c1_bs comm=p2p1 kvc=2 aic=20 q_shift=3.0 k_shift=3.0 v_shift=5.25 beta_const=48.0 qk_pow2=1.0 policy=loc(uc_x=0,kvc=2)|peer(uc_x=0,kvc=2)
+[22:43:12 pid=1242893] R1 v21_vae6 ACTIVE defer_rgb8=True info={'ndc1hwc0_active': True, 'defer_conv_out_rgb8': True, 'aic_cores': 20, 'so_path': '/mnt/workspace/lingbot_video_comp/v30_work/LingBot-Video/src/native/v51a_vae_ndc1hwc0_ops.so', 'v51d_c96_mix': True, 'v51d_so_path': '/mnt/workspace/lingbot_video_comp/v30_work/LingBot-Video/src/native/v51d_vae_conv3d_c96_mix.so', 'v51d_c192_mix': True, 'v51d_c192_so_path': '/mnt/workspace/lingbot_video_comp/v30_work/LingBot-Video/src/native/v51d_vae_conv3d_c192_mix.so', 'v51d_c384_mix': True, 'v51d_c384_so_path': '/mnt/workspace/lingbot_video_comp/v30_work/LingBot-Video/src/native/v51d_vae_conv3d_c384_mix.so', 'v51e_conv_out_rgb8': True, 'v51e_so_path': '/mnt/workspace/lingbot_video_comp/v30_work/LingBot-Video/src/native/v51e_vae_conv_out_rgb8.so', 'v75_up2_mix': True, 'v75_up2_label': 'v75_r5_vae_up2_2x_mix.run_direct_l1p_frame', 'v87_up1_label': 'v87_vae_up1_2x_mix.run_frame', 'v84_triad': True, 'v84_dualptr': {'c96': 'conv3d_c96_rmsnorm_silu[dualptr]', 'c192': 'conv3d_c192_rmsnorm_silu[dualptr]', 'c384': 'conv3d_c384_rmsnorm_silu_dma24[dualptr]'}, 'fz3d_weights': 25, 'target_halo_px': 8}
+[22:43:12 pid=1242892] R0 v21_vae6 ACTIVE defer_rgb8=True info={'ndc1hwc0_active': True, 'defer_conv_out_rgb8': True, 'aic_cores': 20, 'so_path': '/mnt/workspace/lingbot_video_comp/v30_work/LingBot-Video/src/native/v51a_vae_ndc1hwc0_ops.so', 'v51d_c96_mix': True, 'v51d_so_path': '/mnt/workspace/lingbot_video_comp/v30_work/LingBot-Video/src/native/v51d_vae_conv3d_c96_mix.so', 'v51d_c192_mix': True, 'v51d_c192_so_path': '/mnt/workspace/lingbot_video_comp/v30_work/LingBot-Video/src/native/v51d_vae_conv3d_c192_mix.so', 'v51d_c384_mix': True, 'v51d_c384_so_path': '/mnt/workspace/lingbot_video_comp/v30_work/LingBot-Video/src/native/v51d_vae_conv3d_c384_mix.so', 'v51e_conv_out_rgb8': True, 'v51e_so_path': '/mnt/workspace/lingbot_video_comp/v30_work/LingBot-Video/src/native/v51e_vae_conv_out_rgb8.so', 'v75_up2_mix': True, 'v75_up2_label': 'v75_r5_vae_up2_2x_mix.run_direct_l1p_frame', 'v87_up1_label': 'v87_vae_up1_2x_mix.run_frame', 'v84_triad': True, 'v84_dualptr': {'c96': 'conv3d_c96_rmsnorm_silu[dualptr]', 'c192': 'conv3d_c192_rmsnorm_silu[dualptr]', 'c384': 'conv3d_c384_rmsnorm_silu_dma24[dualptr]'}, 'fz3d_weights': 25, 'target_halo_px': 8}
+[22:43:29 pid=1242892] R0 V142_SAFESLOT_V8 OK chosen_by_seq={49152: (0, 12, 8, 'phase', 0, 0), 49408: (0, 4, 8, 'phase', 0, 0), 49664: (12, 12, 24, 'phase', 0, 0), 49920: (12, 4, 24, 'phase', 0, 0), 50176: (0, 12, 24, 'phase', 0, 0)} beta_arena=True base=42.69 worst=42.73 best=43.53ms joint_max=44.17ms anchor_max=44.00ms ws=90MiB shapes={49152: 42.5597014836967, 49408: 43.362914584577084, 49664: 43.53004111908376, 49920: 43.94160560332239, 50176: 44.123712461441755} calib=16.68s
+[22:43:29 pid=1242893] R1 V142_SAFESLOT_V8 OK chosen_by_seq={49152: (10, 14, 20, 'phase', 0, 0), 49408: (13, 7, 26, 'phase', 0, 0), 49664: (15, 13, 30, 'phase', 0, 0), 49920: (12, 4, 24, 'phase', 0, 0), 50176: (6, 2, 12, 'phase', 0, 0)} beta_arena=True base=42.42 worst=43.16 best=42.00ms joint_max=44.17ms anchor_max=44.00ms ws=90MiB shapes={49152: 40.63677741214633, 49408: 41.94406536407769, 49664: 42.00397152453661, 49920: 42.40734991617501, 50176: 44.049691408872604} calib=16.68s
+[22:43:29 pid=1242893] R1 TP2_CONSENSUS resolved=PASS | HW_AIC=20(raw=20) HW_AIV=40 SRC=props.cube_core_num+env(20) FA_AIC=20 QKV_AIC=20(V124QkvBtApexContext,kvc=2) V70_DOUTP_AIC=0(none) OUT_LOCAL_AIC=20(V86OutProjLocalContext) OUT_PEER_AIC=20(V86OutProjPost1Context) MOE_AIC=20(V25MoeSuperW19Context) SHDN_AIC=20(iso=True) V16_AIV=40 TRITON_WAN_RMS_PROGS=40
+[22:43:29 pid=1242892] R0 TP2_CONSENSUS resolved=PASS | HW_AIC=20(raw=20) HW_AIV=40 SRC=props.cube_core_num+env(20) FA_AIC=20 QKV_AIC=20(V124QkvBtApexContext,kvc=2) V70_DOUTP_AIC=0(none) OUT_LOCAL_AIC=20(V86OutProjLocalContext) OUT_PEER_AIC=20(V86OutProjPost1Context) MOE_AIC=20(V25MoeSuperW19Context) SHDN_AIC=20(iso=True) V16_AIV=40 TRITON_WAN_RMS_PROGS=40
+[22:43:29 pid=1242892] R0 V28_WEAPON_AUDIT ok=True missing=[] tqe=2 aff=2 map={'fa_v134': True, 'qkv_v124': True, 'dense_v86': True, 'gmm1_v109a': True, 'route_v114': True, 'gmm2_v115': True, 'safeslot': True, 'vae_v51_84': True}
+[22:43:29 pid=1242893] R1 V28_WEAPON_AUDIT ok=True missing=[] tqe=2 aff=2 map={'fa_v134': True, 'qkv_v124': True, 'dense_v86': True, 'gmm1_v109a': True, 'route_v114': True, 'gmm2_v115': True, 'safeslot': True, 'vae_v51_84': True}
+[22:43:29 pid=1242893] [sitecustomize] patched vllm.entrypoints.openai.api_server /health (routes=0, model=lingbot-video-moe-dmd-30b-a3b)
+[22:43:29 pid=1242892] [sitecustomize] patched vllm.entrypoints.openai.api_server /health (routes=0, model=lingbot-video-moe-dmd-30b-a3b)
+[22:43:29 pid=1242893] [sitecustomize] patched serving_video.count_mp4_frames with exact ISO-BMFF stsz parser
+[22:43:29 pid=1242892] [sitecustomize] patched serving_video.count_mp4_frames with exact ISO-BMFF stsz parser
+[22:43:30 pid=1242893] [sitecustomize] patched vllm_omni.entrypoints.openai.api_server /health (routes=0, model=lingbot-video-moe-dmd-30b-a3b)
+[22:43:30 pid=1242893] R1 plugin_init_ok ws=2 dev=npu:1 mode=mp4_bytes
+[22:43:30 pid=1242892] [sitecustomize] patched vllm_omni.entrypoints.openai.api_server /health (routes=0, model=lingbot-video-moe-dmd-30b-a3b)
+[22:43:30 pid=1242892] R0 plugin_init_ok ws=2 dev=npu:0 mode=mp4_bytes
+[22:43:31 pid=1242893] worker_init_ok gpu_id=1
+[22:43:31 pid=1242892] worker_init_ok gpu_id=0
+[22:43:32 pid=1242892] V29_D2H_PIPE_R3 chunks=2 borrow=True hooks=32 poll_nb=1 poll_blk=1 slot_wait=0.04ms ready_wait=0.151ms enc=9.76ms flush=0.572ms
+[22:43:37 pid=1242893] R1 l2_arena_ACTIVE S_fa=49408 q=0x12d9f072c000 k=0x12d9f7c30000 v=0x12da08080000 ws=0x12da10c04200
+[22:43:37 pid=1242892] R0 l2_arena_ACTIVE S_fa=49408 q=0x12dbd0070000 k=0x12dbd6874000 v=0x12dbe80f0000 ws=0x12dbefd04200
+[22:44:01 pid=1242892] V29_D2H_PIPE_R3 chunks=4 borrow=True hooks=32 poll_nb=2 poll_blk=2 slot_wait=0.048ms ready_wait=0.297ms enc=141.267ms flush=0.825ms
+[22:44:23 pid=1242892] V29_D2H_PIPE_R3 chunks=4 borrow=True hooks=32 poll_nb=1 poll_blk=3 slot_wait=0.042ms ready_wait=0.304ms enc=139.453ms flush=0.849ms
+[22:44:46 pid=1242892] V29_D2H_PIPE_R3 chunks=4 borrow=True hooks=32 poll_nb=1 poll_blk=3 slot_wait=0.042ms ready_wait=0.272ms enc=133.786ms flush=0.723ms
+[22:45:10 pid=1242892] V29_D2H_PIPE_R3 chunks=4 borrow=True hooks=32 poll_nb=1 poll_blk=3 slot_wait=0.043ms ready_wait=0.29ms enc=133.967ms flush=0.79ms
+[22:45:33 pid=1242892] V29_D2H_PIPE_R3 chunks=4 borrow=True hooks=32 poll_nb=1 poll_blk=3 slot_wait=0.039ms ready_wait=0.275ms enc=138.995ms flush=0.837ms
+[22:45:56 pid=1242892] V29_D2H_PIPE_R3 chunks=4 borrow=True hooks=32 poll_nb=1 poll_blk=3 slot_wait=0.038ms ready_wait=0.279ms enc=134.534ms flush=0.716ms
+[22:46:19 pid=1242892] V29_D2H_PIPE_R3 chunks=4 borrow=True hooks=32 poll_nb=1 poll_blk=3 slot_wait=0.041ms ready_wait=0.295ms enc=135.712ms flush=0.79ms
+[22:46:42 pid=1242892] V29_D2H_PIPE_R3 chunks=4 borrow=True hooks=32 poll_nb=1 poll_blk=3 slot_wait=0.039ms ready_wait=0.29ms enc=140.14ms flush=0.852ms
+[22:47:05 pid=1242892] V29_D2H_PIPE_R3 chunks=4 borrow=True hooks=32 poll_nb=1 poll_blk=3 slot_wait=0.04ms ready_wait=0.269ms enc=130.347ms flush=0.74ms
+[22:47:29 pid=1242892] V29_D2H_PIPE_R3 chunks=4 borrow=True hooks=32 poll_nb=1 poll_blk=3 slot_wait=0.039ms ready_wait=0.272ms enc=134.14ms flush=0.826ms
+[22:47:52 pid=1242892] V29_D2H_PIPE_R3 chunks=4 borrow=True hooks=32 poll_nb=1 poll_blk=3 slot_wait=0.04ms ready_wait=0.307ms enc=140.589ms flush=0.857ms
+[22:48:15 pid=1242892] V29_D2H_PIPE_R3 chunks=4 borrow=True hooks=32 poll_nb=1 poll_blk=3 slot_wait=0.042ms ready_wait=0.315ms enc=131.354ms flush=0.752ms
+[22:48:38 pid=1242892] V29_D2H_PIPE_R3 chunks=4 borrow=True hooks=32 poll_nb=1 poll_blk=3 slot_wait=0.042ms ready_wait=0.341ms enc=135.975ms flush=0.781ms
+[22:49:01 pid=1242892] V29_D2H_PIPE_R3 chunks=4 borrow=True hooks=32 poll_nb=1 poll_blk=3 slot_wait=0.039ms ready_wait=0.293ms enc=137.881ms flush=0.903ms
+[22:49:24 pid=1242892] V29_D2H_PIPE_R3 chunks=4 borrow=True hooks=32 poll_nb=1 poll_blk=3 slot_wait=0.041ms ready_wait=0.292ms enc=130.982ms flush=0.778ms
+[22:49:48 pid=1242892] V29_D2H_PIPE_R3 chunks=4 borrow=True hooks=32 poll_nb=1 poll_blk=3 slot_wait=0.041ms ready_wait=0.329ms enc=133.7ms flush=0.828ms
+[22:50:11 pid=1242892] V29_D2H_PIPE_R3 chunks=4 borrow=True hooks=32 poll_nb=1 poll_blk=3 slot_wait=0.041ms ready_wait=0.3ms enc=138.994ms flush=0.869ms
+[22:50:17 pid=1242893] R1 MAINTHREAD_IDLE_RELEASE_OK delay=5.0s
+[22:50:18 pid=1242892] R0 MAINTHREAD_IDLE_RELEASE_OK delay=5.0s
+[22:50:41 pid=1242892] V29_D2H_PIPE_R3 chunks=4 borrow=True hooks=32 poll_nb=2 poll_blk=2 slot_wait=0.035ms ready_wait=0.298ms enc=145.102ms flush=0.815ms
+[22:51:04 pid=1242892] V29_D2H_PIPE_R3 chunks=4 borrow=True hooks=32 poll_nb=1 poll_blk=3 slot_wait=0.039ms ready_wait=0.27ms enc=148.01ms flush=0.869ms
+[22:51:26 pid=1242892] V29_D2H_PIPE_R3 chunks=4 borrow=True hooks=32 poll_nb=1 poll_blk=3 slot_wait=0.04ms ready_wait=0.277ms enc=126.872ms flush=0.784ms
+[22:51:48 pid=1242892] V29_D2H_PIPE_R3 chunks=4 borrow=True hooks=32 poll_nb=1 poll_blk=3 slot_wait=0.043ms ready_wait=0.299ms enc=138.239ms flush=0.815ms
+[22:52:11 pid=1242892] V29_D2H_PIPE_R3 chunks=4 borrow=True hooks=32 poll_nb=1 poll_blk=3 slot_wait=0.037ms ready_wait=0.253ms enc=143.95ms flush=0.871ms
+[22:52:33 pid=1242892] V29_D2H_PIPE_R3 chunks=4 borrow=True hooks=32 poll_nb=1 poll_blk=3 slot_wait=0.043ms ready_wait=0.271ms enc=117.085ms flush=0.665ms
+[22:52:55 pid=1242892] V29_D2H_PIPE_R3 chunks=4 borrow=True hooks=32 poll_nb=1 poll_blk=3 slot_wait=0.042ms ready_wait=0.286ms enc=135.708ms flush=0.767ms
+[22:53:17 pid=1242892] V29_D2H_PIPE_R3 chunks=4 borrow=True hooks=32 poll_nb=1 poll_blk=3 slot_wait=0.04ms ready_wait=0.295ms enc=138.121ms flush=0.77ms
+[22:53:40 pid=1242892] V29_D2H_PIPE_R3 chunks=4 borrow=True hooks=32 poll_nb=1 poll_blk=3 slot_wait=0.042ms ready_wait=0.285ms enc=123.616ms flush=0.683ms
+[22:54:02 pid=1242892] V29_D2H_PIPE_R3 chunks=4 borrow=True hooks=32 poll_nb=1 poll_blk=3 slot_wait=0.041ms ready_wait=0.278ms enc=162.723ms flush=1.06ms
+[22:54:24 pid=1242892] V29_D2H_PIPE_R3 chunks=4 borrow=True hooks=32 poll_nb=1 poll_blk=3 slot_wait=0.057ms ready_wait=0.28ms enc=117.749ms flush=0.654ms
+[22:54:47 pid=1242892] V29_D2H_PIPE_R3 chunks=4 borrow=True hooks=32 poll_nb=1 poll_blk=3 slot_wait=0.043ms ready_wait=0.285ms enc=136.352ms flush=0.823ms
+[22:55:09 pid=1242892] V29_D2H_PIPE_R3 chunks=4 borrow=True hooks=32 poll_nb=1 poll_blk=3 slot_wait=0.039ms ready_wait=0.277ms enc=135.962ms flush=0.764ms
+[22:55:31 pid=1242892] V29_D2H_PIPE_R3 chunks=4 borrow=True hooks=32 poll_nb=1 poll_blk=3 slot_wait=0.043ms ready_wait=0.281ms enc=130.153ms flush=0.791ms
+[22:55:53 pid=1242892] V29_D2H_PIPE_R3 chunks=4 borrow=True hooks=32 poll_nb=1 poll_blk=3 slot_wait=0.04ms ready_wait=0.321ms enc=136.311ms flush=0.745ms
+[22:56:16 pid=1242892] V29_D2H_PIPE_R3 chunks=4 borrow=True hooks=32 poll_nb=1 poll_blk=3 slot_wait=0.041ms ready_wait=3.795ms enc=131.134ms flush=0.802ms
+[22:56:38 pid=1242892] V29_D2H_PIPE_R3 chunks=4 borrow=True hooks=32 poll_nb=1 poll_blk=3 slot_wait=0.041ms ready_wait=0.255ms enc=121.595ms flush=0.684ms
+[22:57:00 pid=1242892] V29_D2H_PIPE_R3 chunks=4 borrow=True hooks=32 poll_nb=1 poll_blk=3 slot_wait=0.042ms ready_wait=0.265ms enc=138.484ms flush=0.746ms
+[22:57:23 pid=1242892] V29_D2H_PIPE_R3 chunks=4 borrow=True hooks=32 poll_nb=1 poll_blk=3 slot_wait=0.039ms ready_wait=0.327ms enc=127.678ms flush=0.712ms
+[22:57:45 pid=1242892] V29_D2H_PIPE_R3 chunks=4 borrow=True hooks=32 poll_nb=1 poll_blk=3 slot_wait=0.039ms ready_wait=0.273ms enc=119.217ms flush=0.679ms
+[22:58:07 pid=1242892] V29_D2H_PIPE_R3 chunks=4 borrow=True hooks=32 poll_nb=1 poll_blk=3 slot_wait=0.042ms ready_wait=0.332ms enc=161.681ms flush=1.03ms
+[22:58:30 pid=1242892] V29_D2H_PIPE_R3 chunks=4 borrow=True hooks=32 poll_nb=1 poll_blk=3 slot_wait=0.039ms ready_wait=0.282ms enc=117.647ms flush=0.655ms
+[22:58:52 pid=1242892] V29_D2H_PIPE_R3 chunks=4 borrow=True hooks=32 poll_nb=1 poll_blk=3 slot_wait=0.04ms ready_wait=0.293ms enc=147.152ms flush=0.873ms
+[22:59:14 pid=1242892] V29_D2H_PIPE_R3 chunks=4 borrow=True hooks=32 poll_nb=1 poll_blk=3 slot_wait=0.041ms ready_wait=0.26ms enc=140.326ms flush=0.903ms
+[22:59:36 pid=1242892] V29_D2H_PIPE_R3 chunks=4 borrow=True hooks=32 poll_nb=1 poll_blk=3 slot_wait=0.042ms ready_wait=0.288ms enc=139.344ms flush=0.886ms
+[22:59:59 pid=1242892] V29_D2H_PIPE_R3 chunks=4 borrow=True hooks=32 poll_nb=1 poll_blk=3 slot_wait=0.042ms ready_wait=0.288ms enc=136.26ms flush=0.804ms
+[23:00:21 pid=1242892] V29_D2H_PIPE_R3 chunks=4 borrow=True hooks=32 poll_nb=1 poll_blk=3 slot_wait=0.039ms ready_wait=0.265ms enc=144.885ms flush=1.031ms
+[23:00:43 pid=1242892] V29_D2H_PIPE_R3 chunks=4 borrow=True hooks=32 poll_nb=1 poll_blk=3 slot_wait=0.041ms ready_wait=0.298ms enc=118.463ms flush=0.653ms
+[23:01:06 pid=1242892] V29_D2H_PIPE_R3 chunks=4 borrow=True hooks=32 poll_nb=1 poll_blk=3 slot_wait=0.042ms ready_wait=0.314ms enc=135.557ms flush=0.754ms
+[23:01:28 pid=1242892] V29_D2H_PIPE_R3 chunks=4 borrow=True hooks=32 poll_nb=1 poll_blk=3 slot_wait=0.04ms ready_wait=0.274ms enc=135.173ms flush=0.752ms
+[23:01:50 pid=1242892] V29_D2H_PIPE_R3 chunks=4 borrow=True hooks=32 poll_nb=1 poll_blk=3 slot_wait=0.041ms ready_wait=0.259ms enc=118.723ms flush=0.69ms
+[23:02:13 pid=1242892] V29_D2H_PIPE_R3 chunks=4 borrow=True hooks=32 poll_nb=1 poll_blk=3 slot_wait=0.042ms ready_wait=0.281ms enc=163.124ms flush=0.966ms
+[23:02:35 pid=1242892] V29_D2H_PIPE_R3 chunks=4 borrow=True hooks=32 poll_nb=1 poll_blk=3 slot_wait=0.04ms ready_wait=0.284ms enc=114.608ms flush=0.589ms
+[23:02:57 pid=1242892] V29_D2H_PIPE_R3 chunks=4 borrow=True hooks=32 poll_nb=1 poll_blk=3 slot_wait=0.041ms ready_wait=0.285ms enc=142.369ms flush=0.871ms
+[23:03:20 pid=1242892] V29_D2H_PIPE_R3 chunks=4 borrow=True hooks=32 poll_nb=1 poll_blk=3 slot_wait=0.042ms ready_wait=0.309ms enc=137.891ms flush=0.871ms
+[23:03:42 pid=1242892] V29_D2H_PIPE_R3 chunks=4 borrow=True hooks=32 poll_nb=1 poll_blk=3 slot_wait=0.038ms ready_wait=0.259ms enc=130.252ms flush=0.765ms
+[23:04:04 pid=1242892] V29_D2H_PIPE_R3 chunks=4 borrow=True hooks=32 poll_nb=1 poll_blk=3 slot_wait=0.042ms ready_wait=0.273ms enc=143.791ms flush=0.952ms
+[23:04:26 pid=1242892] V29_D2H_PIPE_R3 chunks=4 borrow=True hooks=32 poll_nb=1 poll_blk=3 slot_wait=0.041ms ready_wait=0.274ms enc=143.074ms flush=0.852ms
+[23:04:49 pid=1242892] V29_D2H_PIPE_R3 chunks=4 borrow=True hooks=32 poll_nb=1 poll_blk=3 slot_wait=0.041ms ready_wait=0.275ms enc=127.359ms flush=0.741ms
+[23:05:11 pid=1242892] V29_D2H_PIPE_R3 chunks=4 borrow=True hooks=32 poll_nb=1 poll_blk=3 slot_wait=0.04ms ready_wait=0.266ms enc=134.008ms flush=0.794ms
+[23:05:33 pid=1242892] V29_D2H_PIPE_R3 chunks=4 borrow=True hooks=32 poll_nb=1 poll_blk=3 slot_wait=0.039ms ready_wait=0.276ms enc=132.186ms flush=0.78ms
+[23:05:56 pid=1242892] V29_D2H_PIPE_R3 chunks=4 borrow=True hooks=32 poll_nb=1 poll_blk=3 slot_wait=0.039ms ready_wait=0.292ms enc=125.788ms flush=0.707ms
+[23:06:18 pid=1242892] V29_D2H_PIPE_R3 chunks=4 borrow=True hooks=32 poll_nb=1 poll_blk=3 slot_wait=0.039ms ready_wait=0.306ms enc=162.114ms flush=1.098ms
+[23:06:40 pid=1242892] V29_D2H_PIPE_R3 chunks=4 borrow=True hooks=32 poll_nb=1 poll_blk=3 slot_wait=0.042ms ready_wait=0.299ms enc=119.149ms flush=0.689ms
+[23:07:03 pid=1242892] V29_D2H_PIPE_R3 chunks=4 borrow=True hooks=32 poll_nb=1 poll_blk=3 slot_wait=0.041ms ready_wait=0.302ms enc=141.412ms flush=0.859ms
+[23:07:25 pid=1242892] V29_D2H_PIPE_R3 chunks=4 borrow=True hooks=32 poll_nb=1 poll_blk=3 slot_wait=0.042ms ready_wait=0.274ms enc=144.379ms flush=0.912ms
+[23:07:47 pid=1242892] V29_D2H_PIPE_R3 chunks=4 borrow=True hooks=32 poll_nb=1 poll_blk=3 slot_wait=0.043ms ready_wait=0.283ms enc=130.421ms flush=0.772ms
+[23:08:10 pid=1242892] V29_D2H_PIPE_R3 chunks=4 borrow=True hooks=32 poll_nb=1 poll_blk=3 slot_wait=0.043ms ready_wait=0.302ms enc=134.918ms flush=0.851ms
+[23:08:32 pid=1242892] V29_D2H_PIPE_R3 chunks=4 borrow=True hooks=32 poll_nb=1 poll_blk=3 slot_wait=0.041ms ready_wait=0.286ms enc=144.528ms flush=1.021ms
+[23:08:54 pid=1242892] V29_D2H_PIPE_R3 chunks=4 borrow=True hooks=32 poll_nb=1 poll_blk=3 slot_wait=0.042ms ready_wait=0.286ms enc=120.007ms flush=0.733ms
+[23:09:16 pid=1242892] V29_D2H_PIPE_R3 chunks=4 borrow=True hooks=32 poll_nb=1 poll_blk=3 slot_wait=0.04ms ready_wait=0.267ms enc=133.847ms flush=0.778ms
+[23:09:39 pid=1242892] V29_D2H_PIPE_R3 chunks=4 borrow=True hooks=32 poll_nb=1 poll_blk=3 slot_wait=0.076ms ready_wait=0.278ms enc=131.769ms flush=0.771ms
+[23:10:01 pid=1242892] V29_D2H_PIPE_R3 chunks=4 borrow=True hooks=32 poll_nb=1 poll_blk=3 slot_wait=0.042ms ready_wait=0.292ms enc=118.931ms flush=0.673ms
+[23:10:23 pid=1242892] V29_D2H_PIPE_R3 chunks=4 borrow=True hooks=32 poll_nb=1 poll_blk=3 slot_wait=0.041ms ready_wait=0.262ms enc=169.163ms flush=1.064ms
+[23:10:46 pid=1242892] V29_D2H_PIPE_R3 chunks=4 borrow=True hooks=32 poll_nb=1 poll_blk=3 slot_wait=0.04ms ready_wait=0.27ms enc=122.696ms flush=0.668ms
+[23:10:52 pid=1242893] R1 MAINTHREAD_IDLE_RELEASE_OK delay=5.0s
+[23:10:53 pid=1242892] R0 MAINTHREAD_IDLE_RELEASE_OK delay=5.0s
+[23:29:42 pid=1242892] V29_D2H_PIPE_R3 chunks=4 borrow=True hooks=32 poll_nb=2 poll_blk=2 slot_wait=0.035ms ready_wait=0.26ms enc=142.015ms flush=0.874ms

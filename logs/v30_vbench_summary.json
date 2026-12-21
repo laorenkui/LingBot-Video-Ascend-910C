@@ -1,0 +1,23 @@
+{
+  "dimensions": {
+    "subject_consistency": 0.9818111572075974,
+    "background_consistency": 0.9642866654829545,
+    "temporal_flickering": 0.9882873138726925,
+    "motion_smoothness": 0.9929157240731536,
+    "dynamic_degree": 1.0,
+    "aesthetic_quality": 0.5694721633737737,
+    "imaging_quality": 0.7290883380250766,
+    "object_class": 0.0625,
+    "multiple_objects": 0.2125,
+    "human_action": 1.0,
+    "color": 0.8634615384615385,
+    "spatial_relationship": 1.0,
+    "scene": 0.0,
+    "appearance_style": 0.24175774793388416,
+    "temporal_style": 0.27649946808815,
+    "overall_consistency": 0.1581526905298233
+  },
+  "vbench_quality": 0.874088,
+  "vbench_semantic": 0.575429,
+  "vbench_total": 0.814357
+}

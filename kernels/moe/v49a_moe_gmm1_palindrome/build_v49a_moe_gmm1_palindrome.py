@@ -1,0 +1,214 @@
+"""Build `v49a_moe_gmm1_palindrome.so` (-DCATLASS_ARCH=2201, 0-RPATH/RUNPATH):
+  - gmm1_idx_preload_ord_dir : Bidirectional (forward / palindrome) K_L1=256 MmadAtlasA2Preload + SwiGLU
+"""
+from __future__ import annotations
+
+import argparse
+import ctypes
+import hashlib
+import importlib.util
+import json
+import os
+import platform
+import shlex
+import shutil
+import subprocess
+import sysconfig
+import tempfile
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+DEFAULT_OUT = HERE / "build" / "v49a_moe_gmm1_palindrome.so"
+
+
+def _safe_is_file(p: Path) -> bool:
+    try:
+        return p.is_file()
+    except OSError:
+        return False
+
+
+def _safe_is_dir(p: Path) -> bool:
+    try:
+        return p.is_dir()
+    except OSError:
+        return False
+
+
+def find_bisheng() -> Path:
+    candidates: list[str | Path | None] = [
+        os.environ.get("BISHENG"),
+        shutil.which("bisheng"),
+        *(Path(p) / "bin/bisheng" for key in ("ASCEND_HOME_PATH", "ASCEND_TOOLKIT_HOME") if (p := os.environ.get(key))),
+        Path("/usr/local/Ascend/cann/bin/bisheng"),
+        Path("/usr/local/Ascend/ascend-toolkit/latest/bin/bisheng"),
+    ]
+    try:
+        candidates.extend(sorted(Path("/usr/local/Ascend").glob("cann*/bin/bisheng"), reverse=True))
+    except OSError:
+        pass
+    for cand in candidates:
+        if not cand:
+            continue
+        p = Path(cand)
+        if _safe_is_file(p) and os.access(p, os.X_OK):
+            return p.resolve()
+    raise RuntimeError("bisheng compiler not found")
+
+
+def find_cann_root(compiler: Path) -> Path:
+    for cand in (os.environ.get("ASCEND_HOME_PATH"), os.environ.get("ASCEND_TOOLKIT_HOME"), *compiler.parents):
+        if not cand:
+            continue
+        p = Path(cand)
+        if _safe_is_dir(p / "toolkit/toolchain/hcc/bin") or _safe_is_dir(p / "aarch64-linux/tikcpp"):
+            return p.resolve()
+    return Path(os.environ.get("ASCEND_HOME_PATH", compiler.parents[1])).resolve()
+
+
+def find_catlass_include(explicit: str | None = None) -> Path:
+    env_paths = [explicit, os.environ.get("V18_CATLASS_INCLUDE"), os.environ.get("H3_CATLASS_INCLUDE")]
+    rel_paths = [Path("catlass/include"), Path("include"), Path("catlass_ref/include")]
+    candidates: list[Path] = [Path(p) for p in env_paths if p]
+    for base in (
+        HERE,
+        *HERE.parents,
+        Path("/tmp/v19_moe_v3"),
+        Path("/tmp/v18_catlass_moe"),
+        Path("/tmp/v18_catlass_moe_v2"),
+        Path("/opt/atomgit/h3_work"),
+        Path("/mnt/workspace"),
+        Path("/mnt/workspace/catlass"),
+    ):
+        for rel in rel_paths:
+            candidates.append(base / rel)
+    for cand in candidates:
+        try:
+            inc = cand.expanduser().resolve()
+            if (
+                _safe_is_file(inc / "catlass/catlass.hpp")
+                and _safe_is_file(inc / "catlass/gemm/block/block_mmad_preload.hpp")
+            ):
+                return inc
+        except OSError:
+            continue
+    raise RuntimeError("CATLASS headers not found; set V18_CATLASS_INCLUDE")
+
+
+def _run(cmd: list[str], *, verbose: bool) -> None:
+    if verbose:
+        print(shlex.join(cmd), flush=True)
+    proc = subprocess.run(cmd, check=False, capture_output=True, text=True)
+    if proc.returncode != 0:
+        raise RuntimeError(
+            f"Command failed (rc={proc.returncode}):\n{shlex.join(cmd)}\n"
+            f"--- stdout ---\n{proc.stdout}\n--- stderr ---\n{proc.stderr}"
+        )
+
+
+def check_elf(so_path: Path) -> None:
+    readelf = shutil.which("readelf")
+    if not readelf:
+        return
+    out = subprocess.check_output([readelf, "-d", str(so_path)], text=True)
+    if "RPATH" in out or "RUNPATH" in out:
+        raise RuntimeError(f"Unexpected RPATH/RUNPATH entry in {so_path}")
+
+
+def build_extension(
+    *,
+    out_path: Path = DEFAULT_OUT,
+    catlass_include: str | None = None,
+    jobs: int = 2,
+    verbose: bool = False,
+) -> Path:
+    import torch
+
+    npu_spec = importlib.util.find_spec("torch_npu")
+    if npu_spec is None or npu_spec.origin is None:
+        raise RuntimeError("torch_npu is required")
+
+    compiler = find_bisheng()
+    root = find_cann_root(compiler)
+    inc_catlass = find_catlass_include(catlass_include)
+    arch_dir = root / f"{platform.machine()}-linux"
+    runtime_dir = Path(os.environ.get("ASCEND_HOME_PATH", root)).resolve()
+    torch_dir = Path(torch.__file__).resolve().parent
+    npu_dir = Path(npu_spec.origin).resolve().parent
+    abi = int(torch._C._GLIBCXX_USE_CXX11_ABI)
+    gxx = shutil.which("g++") or "g++"
+
+    dev_headers = [
+        HERE, inc_catlass,
+        arch_dir / "tikcpp/tikcfw", arch_dir / "tikcpp/tikcfw/impl", arch_dir / "tikcpp/tikcfw/interface",
+        arch_dir / "tikcpp/include", root / "compiler/tikcpp/include",
+        arch_dir / "ascendc/include/basic_api", arch_dir / "ascendc/include/basic_api/impl",
+        arch_dir / "ascendc/include/basic_api/interface", arch_dir / "ascendc/include/high_level_api",
+        arch_dir / "asc/include", root / "include", root / "pkg_inc", root / "pkg_inc/profiling",
+        root / "runtime/include", root / "include/experiment/runtime", runtime_dir / "include",
+    ]
+    host_headers = [
+        Path(sysconfig.get_path("include")), torch_dir / "include",
+        torch_dir / "include/torch/csrc/api/include", npu_dir / "include", *dev_headers,
+    ]
+    lib_dirs = [
+        runtime_dir / "lib64", arch_dir / "lib64", root / "compiler/lib64",
+        root / "lib64", torch_dir / "lib", npu_dir / "lib",
+    ]
+    common = ["-O2", "-fPIC", "-std=c++17", f"-D_GLIBCXX_USE_CXX11_ABI={abi}", "-DV49A_MOE_K_L1=256"]
+    asc = [str(compiler), "--npu-arch=dav-2201", "-DCATLASS_ARCH=2201"]
+
+    out_path = out_path.expanduser().resolve()
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix=".v49a-g1-", dir=out_path.parent) as tmp:
+        d = Path(tmp)
+        dev_inc = [f"-I{p}" for p in dev_headers if _safe_is_dir(p)]
+        host_inc = [f"-I{p}" for p in host_headers if _safe_is_dir(p)]
+        libs = [f"-L{p}" for p in lib_dirs if _safe_is_dir(p)]
+
+        dev_o = str(d / "gmm1_dir.o")
+        host_o = str(d / "host.o")
+        cmds = [
+            [*asc, "-x", "asc", *common, *dev_inc, "-c", str(HERE / "v49a_catlass_gmm1_palindrome.cpp"), "-o", dev_o],
+            [gxx, *common, *host_inc, "-c", str(HERE / "v49a_moe_gmm1_host.cpp"), "-o", host_o],
+        ]
+        with ThreadPoolExecutor(max_workers=max(1, jobs)) as pool:
+            list(pool.map(lambda c: _run(c, verbose=verbose), cmds))
+
+        staged = d / out_path.name
+        _run([
+            str(compiler), "--npu-arch=dav-2201", "-shared", "-Wl,--as-needed",
+            dev_o, host_o, *libs,
+            "-ldl", "-lascendcl", "-ltorch", "-ltorch_cpu", "-lc10", "-ltorch_npu",
+            "-o", str(staged),
+        ], verbose=verbose)
+        check_elf(staged)
+        staged.replace(out_path)
+
+    sha = hashlib.sha256(out_path.read_bytes()).hexdigest()[:12]
+    manifest = {"so": str(out_path), "sha": sha, "ops": ["gmm1_idx_preload_ord_dir"]}
+    (out_path.parent / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+    print(f"BUILT OK: {out_path} ({out_path.stat().st_size:,} B, sha={sha}, ABI={abi}, ZERO_RPATH_OK)", flush=True)
+    return out_path
+
+
+def load_library(so_path: Path = DEFAULT_OUT) -> Path:
+    import torch
+    import torch_npu
+
+    npu_lib = Path(torch_npu.__file__).resolve().parent / "lib" / "libtorch_npu.so"
+    if _safe_is_file(npu_lib):
+        ctypes.CDLL(str(npu_lib), mode=ctypes.RTLD_GLOBAL)
+    torch.ops.load_library(str(so_path))
+    return so_path
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", type=Path, default=DEFAULT_OUT)
+    ap.add_argument("--catlass-include", type=str, default=None)
+    ap.add_argument("--jobs", type=int, default=2)
+    ap.add_argument("--verbose", action="store_true")
+    args = ap.parse_args()
+    build_extension(out_path=args.out, catlass_include=args.catlass_include, jobs=args.jobs, verbose=args.verbose)

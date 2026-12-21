@@ -1,0 +1,4 @@
+model,dataset,image,resources,precision,case,e2e_latency_seconds
+lingbot-video-moe-dmd-30b-a3b,lingbot-video-t2v-3cases,quay.io/ascend/vllm-omni:v0.34.0-a3,A3;1物理卡;,bfloat16,example_1,22.9417
+lingbot-video-moe-dmd-30b-a3b,lingbot-video-t2v-3cases,quay.io/ascend/vllm-omni:v0.34.0-a3,A3;1物理卡;,bfloat16,example_2,23.0375
+lingbot-video-moe-dmd-30b-a3b,lingbot-video-t2v-3cases,quay.io/ascend/vllm-omni:v0.34.0-a3,A3;1物理卡;,bfloat16,example_3,23.4753

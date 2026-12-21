@@ -1,0 +1,83 @@
+{
+  "version": "v30_champ",
+  "task_queue_enable": "2",
+  "enable_vae_full_midblock": true,
+  "boot_ready_s": 140.08,
+  "warmup_s": 23.6615,
+  "rounds": [
+    {
+      "round": 1,
+      "times": [
+        22.861,
+        22.9818,
+        23.4302
+      ],
+      "mean": 23.091
+    },
+    {
+      "round": 2,
+      "times": [
+        22.9011,
+        23.032,
+        23.4479
+      ],
+      "mean": 23.127
+    },
+    {
+      "round": 3,
+      "times": [
+        22.917,
+        23.0301,
+        23.4765
+      ],
+      "mean": 23.1412
+    },
+    {
+      "round": 4,
+      "times": [
+        22.9448,
+        23.0401,
+        23.4546
+      ],
+      "mean": 23.1465
+    },
+    {
+      "round": 5,
+      "times": [
+        22.9632,
+        23.0424,
+        23.4949
+      ],
+      "mean": 23.1668
+    }
+  ],
+  "mean_r35_s": 23.1515,
+  "mean_3x5_s": 23.1345,
+  "case_means_r35_s": {
+    "example_1": 22.9416,
+    "example_2": 23.0375,
+    "example_3": 23.4753
+  },
+  "case_means_s": {
+    "example_1": 22.9174,
+    "example_2": 23.0253,
+    "example_3": 23.4608
+  },
+  "repeat_a_s": 22.9226,
+  "a_b_c_a_exact": true,
+  "gold_shas": {
+    "example_1": "8d4824e6be891fc8",
+    "example_2": "c3a94a5f929ad202",
+    "example_3": "61dcc8042a02b25f"
+  },
+  "loaded_native_so_count": 29,
+  "premature_idle_flushes_during_3x5": 0,
+  "idle_5s_released_both_ranks": true,
+  "vb55_count": 55,
+  "vb55_mean_s": 22.3035,
+  "vb55_min_s": 22.2349,
+  "vb55_max_s": 22.7531,
+  "max_mp4_mib": 6.31,
+  "max_mp4_name": "p10_s1 (underwater coral reef)",
+  "peak_rss_gib": 12.78
+}

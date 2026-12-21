@@ -1,0 +1,636 @@
+[W1215 22:41:16.511298408 FunctionLoader.cpp:48] Warning: LD_PRELOAD detected, FunctionLoader prefers RTLD_DEFAULT for symbol resolution. (function operator())
+/mnt/workspace/lingbot_video_comp/v034_930_env/.venv/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
+/mnt/workspace/lingbot_video_comp/v034_930_env/.venv/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+/mnt/workspace/lingbot_video_comp/v034_930_env/.venv/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+[npu] contiguous KV patch not applied: No module named 'vllm_ascend.worker.v1'
+2026-12-15 22:41:25,064 - 1242866 - ServiceProfiler - INFO - VLLM_USE_V1 not set, auto-detected via vLLM 0.34.0: default 1
+The kv-cache-dtype 'fp8' already exists and will be overwritten by handler <class 'vllm_ascend.core.kv_cache_dtype_handlers.Fp8AscendHandler'>.
+[0;36m(MainProcess pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:41:25[0m [90m[serve.py:369][0m Detected diffusion model: /mnt/workspace/lingbot_video_comp/models/lingbot-video-moe-dmd-30b-a3b
+[0;36m(MainProcess pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:41:25[0m [90m[logo.py:52][0m        [97m█     █     █▄   ▄█[0m    [34m   ▄▀▀[38;5;208m▀▀▄ [0m[97m█▄   ▄█ █▄    █ ▀█▀ [0m
+[0;36m(MainProcess pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:41:25[0m [90m[logo.py:52][0m  [38;5;208m▄▄[0m [34m▄█[0m [97m█     █     █ ▀▄▀ █[0m[97m  ▄▄▄ [0m[34m █    [38;5;208m█ [0m[97m█ ▀▄▀ █ █ ▀▄  █  █  [0m
+[0;36m(MainProcess pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:41:25[0m [90m[logo.py:52][0m   [38;5;208m█[0m[34m▄█▀[0m [97m█     █     █     █[0m[97m      [0m[34m █    [38;5;208m█ [0m[97m█     █ █   ▀▄█  █  [0m
+[0;36m(MainProcess pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:41:25[0m [90m[logo.py:52][0m    [34m▀▀[0m  [97m▀▀▀▀▀ ▀▀▀▀▀ ▀     ▀[0m      [35m  ▀▀▀▀  [0m[97m▀     ▀ ▀     ▀ ▀▀▀ [0m
+[0;36m(MainProcess pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:41:25[0m [90m[logo.py:52][0m 
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:41:25[0m [90m[startup.py:38][0m vLLM server version 0.34.0, serving model /mnt/workspace/lingbot_video_comp/models/lingbot-video-moe-dmd-30b-a3b
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:41:25[0m [90m[startup.py:96][0m non-default args: {'model_tag': '/mnt/workspace/lingbot_video_comp/models/lingbot-video-moe-dmd-30b-a3b', 'host': '127.0.0.1', 'port': 8099, 'model': '/mnt/workspace/lingbot_video_comp/models/lingbot-video-moe-dmd-30b-a3b', 'enforce_eager': True, 'served_model_name': ['lingbot-video-moe-dmd-30b-a3b'], 'tensor_parallel_size': 2}
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:41:25[0m [90m[omni_base.py:217][0m [AsyncOmni] Initializing with model /mnt/workspace/lingbot_video_comp/models/lingbot-video-moe-dmd-30b-a3b
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:41:25[0m [90m[omni_engine_base.py:206][0m [OmniEngine] Initializing with model /mnt/workspace/lingbot_video_comp/models/lingbot-video-moe-dmd-30b-a3b
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:41:25[0m [90m[config_factory.py:697][0m Resolved generic diffusion final_output_type='video' for model_class_name='LingBotVideoPipeline'.
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:41:25[0m [90m[omni_engine_base.py:368][0m [OmniEngine] Launching Orchestrator thread with 1 stages
+[0;36m(APIServer pid=1242866)[0;0m [33mWARNING[0m [90m12-15 22:41:25[0m [90m[ring_globals.py:92][0m FlashInfer ring kernels are unavailable. Reason: No module named 'flashinfer'
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:41:26[0m [90m[multiproc_executor.py:381][0m Starting server...
+[W1215 22:41:27.092151368 FunctionLoader.cpp:48] Warning: LD_PRELOAD detected, FunctionLoader prefers RTLD_DEFAULT for symbol resolution. (function operator())
+[W1215 22:41:27.094388920 FunctionLoader.cpp:48] Warning: LD_PRELOAD detected, FunctionLoader prefers RTLD_DEFAULT for symbol resolution. (function operator())
+/mnt/workspace/lingbot_video_comp/v034_930_env/.venv/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
+/mnt/workspace/lingbot_video_comp/v034_930_env/.venv/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+/mnt/workspace/lingbot_video_comp/v034_930_env/.venv/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+/mnt/workspace/lingbot_video_comp/v034_930_env/.venv/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
+/mnt/workspace/lingbot_video_comp/v034_930_env/.venv/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+/mnt/workspace/lingbot_video_comp/v034_930_env/.venv/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+[npu] contiguous KV patch not applied: No module named 'vllm_ascend.worker.v1'
+[npu] contiguous KV patch not applied: No module named 'vllm_ascend.worker.v1'
+FlashInfer ring kernels are unavailable. Reason: No module named 'flashinfer'
+FlashInfer ring kernels are unavailable. Reason: No module named 'flashinfer'
+2026-12-15 22:41:35,474 - 1242892 - ServiceProfiler - INFO - VLLM_USE_V1 not set, auto-detected via vLLM 0.34.0: default 1
+[0;36m(DiffusionWorker pid=1242892)[0;0m [32mINFO[0m [90m12-15 22:41:35[0m [90m[__init__.py:113][0m Registered model loader `<class 'vllm_ascend.model_loader.bigtensorloader.bigtensorloader.BigTensorLoader'>` with load format `bigtensorloader`
+[0;36m(DiffusionWorker pid=1242892)[0;0m [32mINFO[0m [90m12-15 22:41:35[0m [90m[__init__.py:113][0m Registered model loader `<class 'vllm_ascend.model_loader.netloader.netloader.ModelNetLoaderElastic'>` with load format `netloader`
+2026-12-15 22:41:35,515 - 1242893 - ServiceProfiler - INFO - VLLM_USE_V1 not set, auto-detected via vLLM 0.34.0: default 1
+[0;36m(DiffusionWorker pid=1242892)[0;0m [32mINFO[0m [90m12-15 22:41:35[0m [90m[__init__.py:113][0m Registered model loader `<class 'vllm_ascend.model_loader.rfork.rfork_loader.RForkModelLoader'>` with load format `rfork`
+[0;36m(DiffusionWorker pid=1242892)[0;0m [32mINFO[0m [90m12-15 22:41:35[0m [90m[diffusion_worker.py:1787][0m Worker 0 created result MessageQueue
+[0;36m(DiffusionWorker pid=1242893)[0;0m [32mINFO[0m [90m12-15 22:41:35[0m [90m[__init__.py:113][0m Registered model loader `<class 'vllm_ascend.model_loader.bigtensorloader.bigtensorloader.BigTensorLoader'>` with load format `bigtensorloader`
+[0;36m(DiffusionWorker pid=1242893)[0;0m [32mINFO[0m [90m12-15 22:41:35[0m [90m[__init__.py:113][0m Registered model loader `<class 'vllm_ascend.model_loader.netloader.netloader.ModelNetLoaderElastic'>` with load format `netloader`
+[0;36m(DiffusionWorker pid=1242893)[0;0m [32mINFO[0m [90m12-15 22:41:35[0m [90m[__init__.py:113][0m Registered model loader `<class 'vllm_ascend.model_loader.rfork.rfork_loader.RForkModelLoader'>` with load format `rfork`
+[0;36m(DiffusionWorker pid=1242893)[0;0m [32mINFO[0m [90m12-15 22:41:35[0m [90m[diffusion_worker.py:1787][0m Worker 1 created result MessageQueue
+[0;36m(DiffusionWorker pid=1242892)[0;0m [33mWARNING[0m [90m12-15 22:41:35[0m [90m[utils.py:672][0m Failed to register custom ops, all custom ops will be disabled. error=/mnt/workspace/lingbot_video_comp/v034_930_env/.venv/lib/python3.12/site-packages/vllm_ascend/libvllm_ascend_kernels.so: undefined symbol: MsprofUnRegisterCallback. The custom ops library might not be installed or the environment is not configured correctly. Please check the custom ops installation and environment variables.
+[0;36m(DiffusionWorker pid=1242892)[0;0m [32mINFO[0m [90m12-15 22:41:35[0m [90m[scheduler.py:354][0m Chunked prefill is enabled with max_num_batched_tokens=2048.
+[0;36m(DiffusionWorker pid=1242892)[0;0m [32mINFO[0m [90m12-15 22:41:35[0m [90m[kernel.py:517][0m Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['native'])
+[0;36m(DiffusionWorker pid=1242892)[0;0m [33mWARNING[0m [90m12-15 22:41:35[0m [90m[platform.py:775][0m Model config is missing. Skipping Ascend-specific config updates.
+[0;36m(DiffusionWorker pid=1242892)[0;0m [32mINFO[0m [90m12-15 22:41:35[0m [90m[compilation.py:393][0m Enabled custom fusions: norm_quant, act_quant
+[0;36m(DiffusionWorker pid=1242892)[0;0m [32mINFO[0m [90m12-15 22:41:35[0m [90m[diffusion_worker.py:600][0m Final IR op priority after setting vLLM-Omni overrides: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['native'])
+[0;36m(DiffusionWorker pid=1242893)[0;0m [33mWARNING[0m [90m12-15 22:41:36[0m [90m[utils.py:672][0m Failed to register custom ops, all custom ops will be disabled. error=/mnt/workspace/lingbot_video_comp/v034_930_env/.venv/lib/python3.12/site-packages/vllm_ascend/libvllm_ascend_kernels.so: undefined symbol: MsprofUnRegisterCallback. The custom ops library might not be installed or the environment is not configured correctly. Please check the custom ops installation and environment variables.
+[0;36m(DiffusionWorker pid=1242893)[0;0m [32mINFO[0m [90m12-15 22:41:36[0m [90m[scheduler.py:354][0m Chunked prefill is enabled with max_num_batched_tokens=2048.
+[0;36m(DiffusionWorker pid=1242893)[0;0m [32mINFO[0m [90m12-15 22:41:36[0m [90m[kernel.py:517][0m Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['native'])
+[0;36m(DiffusionWorker pid=1242893)[0;0m [33mWARNING[0m [90m12-15 22:41:36[0m [90m[platform.py:775][0m Model config is missing. Skipping Ascend-specific config updates.
+[0;36m(DiffusionWorker pid=1242893)[0;0m [32mINFO[0m [90m12-15 22:41:36[0m [90m[compilation.py:393][0m Enabled custom fusions: norm_quant, act_quant
+[0;36m(DiffusionWorker pid=1242893)[0;0m [32mINFO[0m [90m12-15 22:41:36[0m [90m[diffusion_worker.py:600][0m Final IR op priority after setting vLLM-Omni overrides: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['native'])
+[0;36m(DiffusionWorker pid=1242892)[0;0m [33mWARNING[0m [90m12-15 22:41:37[0m [90m[patch_triton.py:69][0m NPU Triton causal_conv1d_update is unavailable (cannot import name 'causal_conv1d_update_npu' from 'vllm_ascend.ops.triton.mamba.causal_conv1d' (/mnt/workspace/lingbot_video_comp/v034_930_env/.venv/lib/python3.12/site-packages/vllm_ascend/ops/triton/mamba/causal_conv1d.py)); falling back to the PyTorch implementation, which syncs per request and therefore stalls ACL graph capture at decode-FULL.
+[0;36m(DiffusionWorker pid=1242893)[0;0m [33mWARNING[0m [90m12-15 22:41:37[0m [90m[patch_triton.py:69][0m NPU Triton causal_conv1d_update is unavailable (cannot import name 'causal_conv1d_update_npu' from 'vllm_ascend.ops.triton.mamba.causal_conv1d' (/mnt/workspace/lingbot_video_comp/v034_930_env/.venv/lib/python3.12/site-packages/vllm_ascend/ops/triton/mamba/causal_conv1d.py)); falling back to the PyTorch implementation, which syncs per request and therefore stalls ACL graph capture at decode-FULL.
+[0;36m(DiffusionWorker pid=1242892)[0;0m [32mINFO[0m [90m12-15 22:41:38[0m [90m[ascend_config.py:863][0m FlashComm1 is disabled. Using flashinfer_all2allv as the all2all backend.
+[0;36m(DiffusionWorker pid=1242893)[0;0m [32mINFO[0m [90m12-15 22:41:38[0m [90m[ascend_config.py:863][0m FlashComm1 is disabled. Using flashinfer_all2allv as the all2all backend.
+[Gloo] Rank 0 is connected to 1[Gloo] Rank  peer ranks. 1Expected number of connected peer ranks is :  is connected to 11 peer ranks. 
+Expected number of connected peer ranks is : 1
+[Gloo] Rank [Gloo] Rank 01 is connected to  is connected to 11 peer ranks.  peer ranks. Expected number of connected peer ranks is : Expected number of connected peer ranks is : 11
+
+[0;36m(DiffusionWorker pid=1242893)[0;0m [32mINFO[0m [90m12-15 22:41:38[0m [90m[diffusion_worker.py:617][0m Worker 1: Initialized device and distributed environment.
+[0;36m(DiffusionWorker pid=1242892)[0;0m [32mINFO[0m [90m12-15 22:41:38[0m [90m[diffusion_worker.py:617][0m Worker 0: Initialized device and distributed environment.
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[0;36m(DiffusionWorker pid=1242892)[0;0m [32mINFO[0m [90m12-15 22:41:38[0m [90m[parallel_state.py:759][0m Building SP subgroups from explicit sp_group_ranks (sp_size=1, ulysses=1, ring=1, use_ulysses_low=True).
+[0;36m(DiffusionWorker pid=1242892)[0;0m [32mINFO[0m [90m12-15 22:41:38[0m [90m[parallel_state.py:801][0m SP group details for rank 0: sp_group=[0], ulysses_group=[0], ring_group=[0]
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[0;36m(DiffusionWorker pid=1242893)[0;0m [32mINFO[0m [90m12-15 22:41:38[0m [90m[parallel_state.py:759][0m Building SP subgroups from explicit sp_group_ranks (sp_size=1, ulysses=1, ring=1, use_ulysses_low=True).
+[0;36m(DiffusionWorker pid=1242893)[0;0m [32mINFO[0m [90m12-15 22:41:38[0m [90m[parallel_state.py:801][0m SP group details for rank 1: sp_group=[1], ulysses_group=[1], ring_group=[1]
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank [Gloo] Rank 01 is connected to  is connected to 11 peer ranks.  peer ranks. Expected number of connected peer ranks is : Expected number of connected peer ranks is : 11
+
+[rank0]:[W1215 22:41:38.448435885 NPUCachingAllocator.cpp:204] Warning: The current CANN and HDK(driver) versions require processing for 32 padding size, with memory allocation. (function operator())
+[rank1]:[W1215 22:41:38.448949330 NPUCachingAllocator.cpp:204] Warning: The current CANN and HDK(driver) versions require processing for 32 padding size, with memory allocation. (function operator())
+
+Loading weights:   0%|          | 0/713 [00:00<?, ?it/s]
+Loading weights:  64%|██████▍   | 456/713 [00:00<00:00, 4554.68it/s]
+Loading weights: 100%|██████████| 713/713 [00:00<00:00, 5950.02it/s]
+[V61_FA_UC] dev=0 cores=20 req_out_uc=1(default) eff_q_uc=1 eff_o_uc=1 q_off=17592186044416 o_off=17592186044416
+[V61_FA_UC] dev=1 cores=20 req_out_uc=1(default) eff_q_uc=1 eff_o_uc=1 q_off=17592186044416 o_off=17592186044416
+[VAE_V3 WARMUP] v3_ab=True | v3_c192=True | v3_u8=True
+[VAE_V3 WARMUP] v3_ab=True | v3_c192=True | v3_u8=True
+[V25_VAE_BOOST WARMUP] {'contig_up': True, 'contig_up_br': 16, 'contig_ti': True, 'contig_ti_br': 16, 'c192_2p': True, 'c192_bp': 256, 'fused_u8': True, 'fused_u8_br': 16, 'fused_u8_fp16': False}
+[V25_VAE_BOOST WARMUP] {'contig_up': True, 'contig_up_br': 16, 'contig_ti': True, 'contig_ti_br': 16, 'c192_2p': True, 'c192_bp': 256, 'fused_u8': True, 'fused_u8_br': 16, 'fused_u8_fp16': False}
+[W1215 22:42:59.406487756 FunctionLoader.cpp:48] Warning: LD_PRELOAD detected, FunctionLoader prefers RTLD_DEFAULT for symbol resolution. (function operator())
+/mnt/workspace/lingbot_video_comp/v034_930_env/.venv/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
+/mnt/workspace/lingbot_video_comp/v034_930_env/.venv/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
+/mnt/workspace/lingbot_video_comp/v034_930_env/.venv/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+/mnt/workspace/lingbot_video_comp/v034_930_env/.venv/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+/mnt/workspace/lingbot_video_comp/v034_930_env/.venv/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+/mnt/workspace/lingbot_video_comp/v034_930_env/.venv/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+/home/developer/Ascend/cann-9.1.0/opp/built-in/op_impl/ai_core/tbe/impl/ops_legacy/dynamic/gelu_grad_v2.py:97: SyntaxWarning: invalid escape sequence '\h'
+  gelu_grad_erf = erfc(-\hat{x}) / 2 + (1 /sqrt(Pi)) * (\hat{x}) * exp(-\hat{x}^2)
+/home/developer/Ascend/cann-9.1.0/opp/built-in/op_impl/ai_core/tbe/impl/ops_legacy/dynamic/gelu_grad_v2.py:157: SyntaxWarning: invalid escape sequence '\h'
+  gelu_grad_erf = erfc(-\hat{x}) / 2 + (1 /sqrt(Pi)) * (\hat{x}) * exp(-\hat{x}^2)
+/home/developer/Ascend/cann-9.1.0/opp/built-in/op_impl/ai_core/tbe/impl/ops_legacy/dynamic/gelu_grad_v2.py:97: SyntaxWarning: invalid escape sequence '\h'
+  gelu_grad_erf = erfc(-\hat{x}) / 2 + (1 /sqrt(Pi)) * (\hat{x}) * exp(-\hat{x}^2)
+/home/developer/Ascend/cann-9.1.0/opp/built-in/op_impl/ai_core/tbe/impl/ops_legacy/dynamic/gelu_grad_v2.py:157: SyntaxWarning: invalid escape sequence '\h'
+  gelu_grad_erf = erfc(-\hat{x}) / 2 + (1 /sqrt(Pi)) * (\hat{x}) * exp(-\hat{x}^2)
+[N1 WARMUP] dmd_triton=True | norm_out_triton=True
+[N1 WARMUP] dmd_triton=True | norm_out_triton=True
+/mnt/workspace/lingbot_video_comp/v034_930_env/.venv/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+[0;36m(DiffusionWorker_TP0 pid=1242892)[0;0m [32mINFO[0m [90m12-15 22:43:30[0m [90m[diffusers_loader.py:1240][0m Loading weights took 3310588.92 seconds
+[0;36m(DiffusionWorker_TP1 pid=1242893)[0;0m [32mINFO[0m [90m12-15 22:43:30[0m [90m[diffusion_model_runner.py:448][0m Model loading took 30.6735 GiB and 112.095199 seconds
+[0;36m(DiffusionWorker_TP1 pid=1242893)[0;0m [32mINFO[0m [90m12-15 22:43:30[0m [90m[diffusion_model_runner.py:454][0m Model runner: Model loaded successfully.
+[0;36m(DiffusionWorker_TP1 pid=1242893)[0;0m [32mINFO[0m [90m12-15 22:43:30[0m [90m[__init__.py:179][0m Enabling offloader backend: LayerWiseOffloadBackend
+[0;36m(DiffusionWorker_TP1 pid=1242893)[0;0m [33mWARNING[0m [90m12-15 22:43:30[0m [90m[block_discovery.py:46][0m No _layerwise_offload_blocks_attrs defined for LingBotVideoTransformer3DModel, skipping distributed layerwise offloading
+[0;36m(DiffusionWorker_TP1 pid=1242893)[0;0m [33mWARNING[0m [90m12-15 22:43:30[0m [90m[plan_resolver.py:226][0m Target layers (blocks) not found. Skipping offloading on transformer (LingBotVideoTransformer3DModel)
+[0;36m(DiffusionWorker_TP1 pid=1242893)[0;0m [32mINFO[0m [90m12-15 22:43:30[0m [90m[layerwise_backend.py:454][0m Applying layer-wise offloading on ['transformer']
+[0;36m(DiffusionWorker_TP1 pid=1242893)[0;0m [32mINFO[0m [90m12-15 22:43:30[0m [90m[component_utils.py:84][0m Applying hooks on transformer (LingBotVideoTransformer3DModel)
+[0;36m(DiffusionWorker_TP1 pid=1242893)[0;0m [32mINFO[0m [90m12-15 22:43:30[0m [90m[diffusion_model_runner.py:542][0m Model runner: Initialization complete.
+[0;36m(DiffusionWorker_TP0 pid=1242892)[0;0m [32mINFO[0m [90m12-15 22:43:30[0m [90m[diffusion_model_runner.py:448][0m Model loading took 38.1661 GiB and 112.181271 seconds
+[0;36m(DiffusionWorker_TP0 pid=1242892)[0;0m [32mINFO[0m [90m12-15 22:43:30[0m [90m[diffusion_model_runner.py:454][0m Model runner: Model loaded successfully.
+[0;36m(DiffusionWorker_TP0 pid=1242892)[0;0m [32mINFO[0m [90m12-15 22:43:30[0m [90m[__init__.py:179][0m Enabling offloader backend: LayerWiseOffloadBackend
+[0;36m(DiffusionWorker_TP0 pid=1242892)[0;0m [33mWARNING[0m [90m12-15 22:43:30[0m [90m[block_discovery.py:46][0m No _layerwise_offload_blocks_attrs defined for LingBotVideoTransformer3DModel, skipping distributed layerwise offloading
+[0;36m(DiffusionWorker_TP0 pid=1242892)[0;0m [33mWARNING[0m [90m12-15 22:43:30[0m [90m[plan_resolver.py:226][0m Target layers (blocks) not found. Skipping offloading on transformer (LingBotVideoTransformer3DModel)
+[0;36m(DiffusionWorker_TP0 pid=1242892)[0;0m [32mINFO[0m [90m12-15 22:43:30[0m [90m[layerwise_backend.py:454][0m Applying layer-wise offloading on ['transformer']
+[0;36m(DiffusionWorker_TP0 pid=1242892)[0;0m [32mINFO[0m [90m12-15 22:43:30[0m [90m[component_utils.py:84][0m Applying hooks on transformer (LingBotVideoTransformer3DModel)
+[0;36m(DiffusionWorker_TP0 pid=1242892)[0;0m [32mINFO[0m [90m12-15 22:43:30[0m [90m[diffusion_model_runner.py:542][0m Model runner: Initialization complete.
+[0;36m(DiffusionWorker_TP1 pid=1242893)[0;0m [33mWARNING[0m [90m12-15 22:43:31[0m [90m[gpu_memory_utils.py:88][0m NVML init failed, will use profiling fallback: NVML Shared Library Not Found
+[0;36m(DiffusionWorker_TP1 pid=1242893)[0;0m [32mINFO[0m [90m12-15 22:43:31[0m [90m[manager.py:219][0m Initializing LoRAManager: device=npu:1, dtype=torch.bfloat16, max_cached_adapters=1, static_lora_path=None
+[0;36m(DiffusionWorker_TP1 pid=1242893)[0;0m [32mINFO[0m [90m12-15 22:43:31[0m [90m[manager.py:1148][0m Increasing max LoRA rank: 0 -> 1
+[0;36m(DiffusionWorker_TP1 pid=1242893)[0;0m [32mINFO[0m [90m12-15 22:43:31[0m [90m[diffusion_worker.py:545][0m Worker 1: Initialization complete.
+[0;36m(DiffusionWorker_TP1 pid=1242893)[0;0m [32mINFO[0m [90m12-15 22:43:31[0m [90m[diffusion_worker.py:2393][0m Worker 1: Scheduler loop started.
+[0;36m(DiffusionWorker_TP1 pid=1242893)[0;0m [32mINFO[0m [90m12-15 22:43:31[0m [90m[diffusion_worker.py:2220][0m Worker 1 ready to receive requests via shared memory
+[0;36m(DiffusionWorker_TP0 pid=1242892)[0;0m [33mWARNING[0m [90m12-15 22:43:31[0m [90m[gpu_memory_utils.py:88][0m NVML init failed, will use profiling fallback: NVML Shared Library Not Found
+[0;36m(DiffusionWorker_TP0 pid=1242892)[0;0m [32mINFO[0m [90m12-15 22:43:31[0m [90m[manager.py:219][0m Initializing LoRAManager: device=npu:0, dtype=torch.bfloat16, max_cached_adapters=1, static_lora_path=None
+[0;36m(DiffusionWorker_TP0 pid=1242892)[0;0m [32mINFO[0m [90m12-15 22:43:31[0m [90m[manager.py:1148][0m Increasing max LoRA rank: 0 -> 1
+[0;36m(DiffusionWorker_TP0 pid=1242892)[0;0m [32mINFO[0m [90m12-15 22:43:31[0m [90m[diffusion_worker.py:545][0m Worker 0: Initialization complete.
+[0;36m(DiffusionWorker_TP0 pid=1242892)[0;0m [32mINFO[0m [90m12-15 22:43:31[0m [90m[diffusion_worker.py:2393][0m Worker 0: Scheduler loop started.
+[0;36m(DiffusionWorker_TP0 pid=1242892)[0;0m [32mINFO[0m [90m12-15 22:43:31[0m [90m[diffusion_worker.py:2220][0m Worker 0 ready to receive requests via shared memory
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:43:31[0m [90m[multiproc_executor.py:953][0m Async result pump started for 2 worker queue(s)
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:43:31[0m [90m[diffusion_engine.py:519][0m [RequestBatch] engine init max_num_seqs=1 max_wait_ms=0.0
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:43:31[0m [90m[diffusion_engine.py:2047][0m dummy run to warm up the model
+..[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:43:32[0m [90m[inline_stage_diffusion_client.py:83][0m [InlineStageDiffusionClient] stage-0 [rep-0] initialized inline (max_num_seqs=1)
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:43:32[0m [90m[stage_runtime.py:1452][0m [StageRuntime] Stage 0 replica 0 initialized (diffusion)
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:43:32[0m [90m[orchestrator.py:620][0m [Orchestrator] Starting event loop
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:43:32[0m [90m[omni_engine_base.py:401][0m [OmniEngine] Orchestrator ready with 1 stages
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:43:32[0m [90m[orchestrator.py:1586][0m [Orchestrator] Event-driven orchestration loop enabled (VLLM_OMNI_EVENT_DRIVEN_ORCH): 0 LLM replica readers, 1 diffusion pollers
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:43:32[0m [90m[omni_base.py:238][0m [AsyncOmni] AsyncOmniEngine initialized in 127.62 seconds
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:43:32[0m [90m[omni_base.py:257][0m [AsyncOmni] Initialized with 1 stages for model /mnt/workspace/lingbot_video_comp/models/lingbot-video-moe-dmd-30b-a3b
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:43:33[0m [90m[api_server.py:1035][0m Detected diffusion mode (1 diffusion stage(s))
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:43:33[0m [90m[api_server.py:1041][0m Supported tasks: {'x2i', 'x2v'}
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:43:33[0m [90m[serving_video.py:185][0m Video response frame conversion pool configured: workers=8
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:43:33[0m [90m[serving.py:108][0m Robot OpenPI serving disabled for model lingbot-video-moe-dmd-30b-a3b
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:43:33[0m [90m[api_server.py:1159][0m Pure diffusion API server initialized for model: lingbot-video-moe-dmd-30b-a3b
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:43:33[0m [90m[api_server.py:543][0m Starting vLLM API server (pure diffusion mode) on http://127.0.0.1:8099
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:43:33[0m [90m[launcher.py:188][0m Available routes are:
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:43:33[0m [90m[launcher.py:197][0m Route: /openapi.json, Methods: HEAD, GET
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:43:33[0m [90m[launcher.py:197][0m Route: /docs, Methods: HEAD, GET
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:43:33[0m [90m[launcher.py:197][0m Route: /docs/oauth2-redirect, Methods: HEAD, GET
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:43:33[0m [90m[launcher.py:197][0m Route: /redoc, Methods: HEAD, GET
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:43:33[0m [90m[launcher.py:197][0m Route: /metrics, Methods: GET
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:43:33[0m [90m[launcher.py:197][0m Route: /v1/run, Methods: POST
+INFO:     Started server process [1242866]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:33570 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33574 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33590 - "GET /v1/models HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:43:37[0m [90m[helpers.py:1245][0m Video generation handler: OmniOpenAIServingVideo
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:43:37[0m [90m[serving_video.py:534][0m Boundary ratio parse: request=None gen_params=None
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:43:37[0m [90m[serving_video.py:590][0m Video sampling params: steps=8 guidance=1.0 guidance_2=None seed=42
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:44:01[0m [90m[stats.py:957][0m [OmniTiming] req=video_sync-a3fed5c9cbcf4791-9f9fabfc total=23.50s engine=23.50s stages=[0:23.50s]
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:44:01[0m [90m[serving_video.py:736][0m Video response received pre-encoded MP4 bytes: 0.00 ms
+INFO:     127.0.0.1:33598 - "POST /v1/videos/sync HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:44:01[0m [90m[helpers.py:1245][0m Video generation handler: OmniOpenAIServingVideo
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:44:01[0m [90m[serving_video.py:534][0m Boundary ratio parse: request=None gen_params=None
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:44:01[0m [90m[serving_video.py:590][0m Video sampling params: steps=8 guidance=1.0 guidance_2=None seed=42
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:44:24[0m [90m[stats.py:957][0m [OmniTiming] req=video_sync-b39e8980c67ef26e-809d2484 total=22.83s engine=22.83s stages=[0:22.83s]
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:44:24[0m [90m[serving_video.py:736][0m Video response received pre-encoded MP4 bytes: 0.00 ms
+INFO:     127.0.0.1:55152 - "POST /v1/videos/sync HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:44:24[0m [90m[helpers.py:1245][0m Video generation handler: OmniOpenAIServingVideo
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:44:24[0m [90m[serving_video.py:534][0m Boundary ratio parse: request=None gen_params=None
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:44:24[0m [90m[serving_video.py:590][0m Video sampling params: steps=8 guidance=1.0 guidance_2=None seed=42
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:44:46[0m [90m[stats.py:957][0m [OmniTiming] req=video_sync-87ab8ba1b9152f21-895ceaf4 total=22.97s engine=22.97s stages=[0:22.97s]
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:44:46[0m [90m[serving_video.py:736][0m Video response received pre-encoded MP4 bytes: 0.00 ms
+INFO:     127.0.0.1:36108 - "POST /v1/videos/sync HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:44:47[0m [90m[helpers.py:1245][0m Video generation handler: OmniOpenAIServingVideo
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:44:47[0m [90m[serving_video.py:534][0m Boundary ratio parse: request=None gen_params=None
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:44:47[0m [90m[serving_video.py:590][0m Video sampling params: steps=8 guidance=1.0 guidance_2=None seed=42
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:45:10[0m [90m[stats.py:957][0m [OmniTiming] req=video_sync-91dcae48c1534ec6-87cfbb69 total=23.41s engine=23.41s stages=[0:23.41s]
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:45:10[0m [90m[serving_video.py:736][0m Video response received pre-encoded MP4 bytes: 0.00 ms
+INFO:     127.0.0.1:36028 - "POST /v1/videos/sync HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:45:10[0m [90m[helpers.py:1245][0m Video generation handler: OmniOpenAIServingVideo
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:45:10[0m [90m[serving_video.py:534][0m Boundary ratio parse: request=None gen_params=None
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:45:10[0m [90m[serving_video.py:590][0m Video sampling params: steps=8 guidance=1.0 guidance_2=None seed=42
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:45:33[0m [90m[stats.py:957][0m [OmniTiming] req=video_sync-b1d9a4d5333c26bf-8a8274f3 total=22.89s engine=22.89s stages=[0:22.89s]
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:45:33[0m [90m[serving_video.py:736][0m Video response received pre-encoded MP4 bytes: 0.00 ms
+INFO:     127.0.0.1:33852 - "POST /v1/videos/sync HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:45:33[0m [90m[helpers.py:1245][0m Video generation handler: OmniOpenAIServingVideo
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:45:33[0m [90m[serving_video.py:534][0m Boundary ratio parse: request=None gen_params=None
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:45:33[0m [90m[serving_video.py:590][0m Video sampling params: steps=8 guidance=1.0 guidance_2=None seed=42
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:45:56[0m [90m[stats.py:957][0m [OmniTiming] req=video_sync-bd2f97be447f3465-af23409e total=23.01s engine=23.01s stages=[0:23.01s]
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:45:56[0m [90m[serving_video.py:736][0m Video response received pre-encoded MP4 bytes: 0.00 ms
+INFO:     127.0.0.1:46826 - "POST /v1/videos/sync HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:45:56[0m [90m[helpers.py:1245][0m Video generation handler: OmniOpenAIServingVideo
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:45:56[0m [90m[serving_video.py:534][0m Boundary ratio parse: request=None gen_params=None
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:45:56[0m [90m[serving_video.py:590][0m Video sampling params: steps=8 guidance=1.0 guidance_2=None seed=42
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:46:19[0m [90m[stats.py:957][0m [OmniTiming] req=video_sync-a287fa3a318c3aa7-92726f0c total=23.43s engine=23.43s stages=[0:23.43s]
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:46:19[0m [90m[serving_video.py:736][0m Video response received pre-encoded MP4 bytes: 0.00 ms
+INFO:     127.0.0.1:33652 - "POST /v1/videos/sync HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:46:19[0m [90m[helpers.py:1245][0m Video generation handler: OmniOpenAIServingVideo
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:46:19[0m [90m[serving_video.py:534][0m Boundary ratio parse: request=None gen_params=None
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:46:19[0m [90m[serving_video.py:590][0m Video sampling params: steps=8 guidance=1.0 guidance_2=None seed=42
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:46:42[0m [90m[stats.py:957][0m [OmniTiming] req=video_sync-b1c08338ee143c07-9ba4a7ad total=22.90s engine=22.90s stages=[0:22.90s]
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:46:42[0m [90m[serving_video.py:736][0m Video response received pre-encoded MP4 bytes: 0.00 ms
+INFO:     127.0.0.1:51840 - "POST /v1/videos/sync HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:46:42[0m [90m[helpers.py:1245][0m Video generation handler: OmniOpenAIServingVideo
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:46:42[0m [90m[serving_video.py:534][0m Boundary ratio parse: request=None gen_params=None
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:46:42[0m [90m[serving_video.py:590][0m Video sampling params: steps=8 guidance=1.0 guidance_2=None seed=42
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:47:05[0m [90m[stats.py:957][0m [OmniTiming] req=video_sync-b55ca6f9a1885766-9a5adf47 total=23.02s engine=23.02s stages=[0:23.02s]
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:47:05[0m [90m[serving_video.py:736][0m Video response received pre-encoded MP4 bytes: 0.00 ms
+INFO:     127.0.0.1:43350 - "POST /v1/videos/sync HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:47:05[0m [90m[helpers.py:1245][0m Video generation handler: OmniOpenAIServingVideo
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:47:05[0m [90m[serving_video.py:534][0m Boundary ratio parse: request=None gen_params=None
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:47:05[0m [90m[serving_video.py:590][0m Video sampling params: steps=8 guidance=1.0 guidance_2=None seed=42
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:47:29[0m [90m[stats.py:957][0m [OmniTiming] req=video_sync-8379d92616674f40-9b8ea992 total=23.45s engine=23.45s stages=[0:23.44s]
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:47:29[0m [90m[serving_video.py:736][0m Video response received pre-encoded MP4 bytes: 0.00 ms
+INFO:     127.0.0.1:44826 - "POST /v1/videos/sync HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:47:29[0m [90m[helpers.py:1245][0m Video generation handler: OmniOpenAIServingVideo
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:47:29[0m [90m[serving_video.py:534][0m Boundary ratio parse: request=None gen_params=None
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:47:29[0m [90m[serving_video.py:590][0m Video sampling params: steps=8 guidance=1.0 guidance_2=None seed=42
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:47:52[0m [90m[stats.py:957][0m [OmniTiming] req=video_sync-b4b99026e93fb8f9-aa73f994 total=22.93s engine=22.93s stages=[0:22.93s]
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:47:52[0m [90m[serving_video.py:736][0m Video response received pre-encoded MP4 bytes: 0.00 ms
+INFO:     127.0.0.1:33308 - "POST /v1/videos/sync HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:47:52[0m [90m[helpers.py:1245][0m Video generation handler: OmniOpenAIServingVideo
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:47:52[0m [90m[serving_video.py:534][0m Boundary ratio parse: request=None gen_params=None
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:47:52[0m [90m[serving_video.py:590][0m Video sampling params: steps=8 guidance=1.0 guidance_2=None seed=42
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:48:15[0m [90m[stats.py:957][0m [OmniTiming] req=video_sync-a5ac83c7dc893ed1-8ba1f9ff total=23.02s engine=23.02s stages=[0:23.02s]
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:48:15[0m [90m[serving_video.py:736][0m Video response received pre-encoded MP4 bytes: 0.00 ms
+INFO:     127.0.0.1:58586 - "POST /v1/videos/sync HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:48:15[0m [90m[helpers.py:1245][0m Video generation handler: OmniOpenAIServingVideo
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:48:15[0m [90m[serving_video.py:534][0m Boundary ratio parse: request=None gen_params=None
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:48:15[0m [90m[serving_video.py:590][0m Video sampling params: steps=8 guidance=1.0 guidance_2=None seed=42
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:48:38[0m [90m[stats.py:957][0m [OmniTiming] req=video_sync-96f557863e4838ec-84871cef total=23.43s engine=23.43s stages=[0:23.43s]
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:48:38[0m [90m[serving_video.py:736][0m Video response received pre-encoded MP4 bytes: 0.00 ms
+INFO:     127.0.0.1:48606 - "POST /v1/videos/sync HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:48:38[0m [90m[helpers.py:1245][0m Video generation handler: OmniOpenAIServingVideo
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:48:38[0m [90m[serving_video.py:534][0m Boundary ratio parse: request=None gen_params=None
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:48:38[0m [90m[serving_video.py:590][0m Video sampling params: steps=8 guidance=1.0 guidance_2=None seed=42
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:49:01[0m [90m[stats.py:957][0m [OmniTiming] req=video_sync-b569dc59cf94a9bd-95bcac2e total=22.93s engine=22.93s stages=[0:22.93s]
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:49:01[0m [90m[serving_video.py:736][0m Video response received pre-encoded MP4 bytes: 0.00 ms
+INFO:     127.0.0.1:39608 - "POST /v1/videos/sync HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:49:01[0m [90m[helpers.py:1245][0m Video generation handler: OmniOpenAIServingVideo
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:49:01[0m [90m[serving_video.py:534][0m Boundary ratio parse: request=None gen_params=None
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:49:01[0m [90m[serving_video.py:590][0m Video sampling params: steps=8 guidance=1.0 guidance_2=None seed=42
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:49:24[0m [90m[stats.py:957][0m [OmniTiming] req=video_sync-bdc0d2f0fbd142fa-895dd833 total=23.04s engine=23.04s stages=[0:23.04s]
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:49:24[0m [90m[serving_video.py:736][0m Video response received pre-encoded MP4 bytes: 0.00 ms
+INFO:     127.0.0.1:43802 - "POST /v1/videos/sync HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:49:24[0m [90m[helpers.py:1245][0m Video generation handler: OmniOpenAIServingVideo
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:49:24[0m [90m[serving_video.py:534][0m Boundary ratio parse: request=None gen_params=None
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:49:24[0m [90m[serving_video.py:590][0m Video sampling params: steps=8 guidance=1.0 guidance_2=None seed=42
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:49:48[0m [90m[stats.py:957][0m [OmniTiming] req=video_sync-a211eec6fff20c62-b7d8eb5c total=23.48s engine=23.48s stages=[0:23.47s]
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:49:48[0m [90m[serving_video.py:736][0m Video response received pre-encoded MP4 bytes: 0.00 ms
+INFO:     127.0.0.1:47100 - "POST /v1/videos/sync HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:49:48[0m [90m[helpers.py:1245][0m Video generation handler: OmniOpenAIServingVideo
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:49:48[0m [90m[serving_video.py:534][0m Boundary ratio parse: request=None gen_params=None
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:49:48[0m [90m[serving_video.py:590][0m Video sampling params: steps=8 guidance=1.0 guidance_2=None seed=42
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:50:11[0m [90m[stats.py:957][0m [OmniTiming] req=video_sync-8b4d624d55959035-be4f649c total=22.91s engine=22.91s stages=[0:22.91s]
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:50:11[0m [90m[serving_video.py:736][0m Video response received pre-encoded MP4 bytes: 0.00 ms
+INFO:     127.0.0.1:48486 - "POST /v1/videos/sync HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:50:19[0m [90m[helpers.py:1245][0m Video generation handler: OmniOpenAIServingVideo
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:50:19[0m [90m[serving_video.py:534][0m Boundary ratio parse: request=None gen_params=None
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:50:19[0m [90m[serving_video.py:590][0m Video sampling params: steps=8 guidance=1.0 guidance_2=None seed=0
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:50:41[0m [90m[stats.py:957][0m [OmniTiming] req=video_sync-9e23afe93270e519-aec7b1ef total=22.75s engine=22.75s stages=[0:22.75s]
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:50:41[0m [90m[serving_video.py:736][0m Video response received pre-encoded MP4 bytes: 0.00 ms
+INFO:     127.0.0.1:32882 - "POST /v1/videos/sync HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:50:41[0m [90m[helpers.py:1245][0m Video generation handler: OmniOpenAIServingVideo
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:50:41[0m [90m[serving_video.py:534][0m Boundary ratio parse: request=None gen_params=None
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:50:41[0m [90m[serving_video.py:590][0m Video sampling params: steps=8 guidance=1.0 guidance_2=None seed=0
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:51:04[0m [90m[stats.py:957][0m [OmniTiming] req=video_sync-94b8d8e9676a77f6-a34f6a7f total=22.28s engine=22.28s stages=[0:22.28s]
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:51:04[0m [90m[serving_video.py:736][0m Video response received pre-encoded MP4 bytes: 0.00 ms
+INFO:     127.0.0.1:48088 - "POST /v1/videos/sync HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:51:04[0m [90m[helpers.py:1245][0m Video generation handler: OmniOpenAIServingVideo
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:51:04[0m [90m[serving_video.py:534][0m Boundary ratio parse: request=None gen_params=None
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:51:04[0m [90m[serving_video.py:590][0m Video sampling params: steps=8 guidance=1.0 guidance_2=None seed=0
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:51:26[0m [90m[stats.py:957][0m [OmniTiming] req=video_sync-a5894ee9eb3c64fe-aa82fc3c total=22.23s engine=22.23s stages=[0:22.22s]
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:51:26[0m [90m[serving_video.py:736][0m Video response received pre-encoded MP4 bytes: 0.00 ms
+INFO:     127.0.0.1:49930 - "POST /v1/videos/sync HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:51:26[0m [90m[helpers.py:1245][0m Video generation handler: OmniOpenAIServingVideo
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:51:26[0m [90m[serving_video.py:534][0m Boundary ratio parse: request=None gen_params=None
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:51:26[0m [90m[serving_video.py:590][0m Video sampling params: steps=8 guidance=1.0 guidance_2=None seed=0
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:51:48[0m [90m[stats.py:957][0m [OmniTiming] req=video_sync-ba0f3a71fe34a778-a9fe7512 total=22.26s engine=22.26s stages=[0:22.25s]
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:51:48[0m [90m[serving_video.py:736][0m Video response received pre-encoded MP4 bytes: 0.00 ms
+INFO:     127.0.0.1:58138 - "POST /v1/videos/sync HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:51:48[0m [90m[helpers.py:1245][0m Video generation handler: OmniOpenAIServingVideo
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:51:48[0m [90m[serving_video.py:534][0m Boundary ratio parse: request=None gen_params=None
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:51:48[0m [90m[serving_video.py:590][0m Video sampling params: steps=8 guidance=1.0 guidance_2=None seed=0
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:52:11[0m [90m[stats.py:957][0m [OmniTiming] req=video_sync-981194597ddabd42-86dadc4f total=22.25s engine=22.25s stages=[0:22.25s]
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:52:11[0m [90m[serving_video.py:736][0m Video response received pre-encoded MP4 bytes: 0.00 ms
+INFO:     127.0.0.1:56562 - "POST /v1/videos/sync HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:52:11[0m [90m[helpers.py:1245][0m Video generation handler: OmniOpenAIServingVideo
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:52:11[0m [90m[serving_video.py:534][0m Boundary ratio parse: request=None gen_params=None
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:52:11[0m [90m[serving_video.py:590][0m Video sampling params: steps=8 guidance=1.0 guidance_2=None seed=0
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:52:33[0m [90m[stats.py:957][0m [OmniTiming] req=video_sync-ad49484145019fb2-b2769ad5 total=22.24s engine=22.24s stages=[0:22.24s]
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:52:33[0m [90m[serving_video.py:736][0m Video response received pre-encoded MP4 bytes: 0.00 ms
+INFO:     127.0.0.1:54556 - "POST /v1/videos/sync HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:52:33[0m [90m[helpers.py:1245][0m Video generation handler: OmniOpenAIServingVideo
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:52:33[0m [90m[serving_video.py:534][0m Boundary ratio parse: request=None gen_params=None
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:52:33[0m [90m[serving_video.py:590][0m Video sampling params: steps=8 guidance=1.0 guidance_2=None seed=0
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:52:55[0m [90m[stats.py:957][0m [OmniTiming] req=video_sync-b4b6f0a48bf9484c-a98e2b8a total=22.24s engine=22.24s stages=[0:22.24s]
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:52:55[0m [90m[serving_video.py:736][0m Video response received pre-encoded MP4 bytes: 0.00 ms
+INFO:     127.0.0.1:47926 - "POST /v1/videos/sync HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:52:55[0m [90m[helpers.py:1245][0m Video generation handler: OmniOpenAIServingVideo
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:52:55[0m [90m[serving_video.py:534][0m Boundary ratio parse: request=None gen_params=None
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:52:55[0m [90m[serving_video.py:590][0m Video sampling params: steps=8 guidance=1.0 guidance_2=None seed=0
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:53:17[0m [90m[stats.py:957][0m [OmniTiming] req=video_sync-a5ef43210883724f-bb3e0c48 total=22.25s engine=22.25s stages=[0:22.26s]
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:53:17[0m [90m[serving_video.py:736][0m Video response received pre-encoded MP4 bytes: 0.00 ms
+INFO:     127.0.0.1:40566 - "POST /v1/videos/sync HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:53:17[0m [90m[helpers.py:1245][0m Video generation handler: OmniOpenAIServingVideo
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:53:17[0m [90m[serving_video.py:534][0m Boundary ratio parse: request=None gen_params=None
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:53:17[0m [90m[serving_video.py:590][0m Video sampling params: steps=8 guidance=1.0 guidance_2=None seed=0
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:53:40[0m [90m[stats.py:957][0m [OmniTiming] req=video_sync-9aea93bc6025ade6-8117889c total=22.26s engine=22.26s stages=[0:22.26s]
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:53:40[0m [90m[serving_video.py:736][0m Video response received pre-encoded MP4 bytes: 0.00 ms
+INFO:     127.0.0.1:55170 - "POST /v1/videos/sync HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:53:40[0m [90m[helpers.py:1245][0m Video generation handler: OmniOpenAIServingVideo
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:53:40[0m [90m[serving_video.py:534][0m Boundary ratio parse: request=None gen_params=None
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:53:40[0m [90m[serving_video.py:590][0m Video sampling params: steps=8 guidance=1.0 guidance_2=None seed=0
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:54:02[0m [90m[stats.py:957][0m [OmniTiming] req=video_sync-833bac0e6008c4bf-b5262f4d total=22.30s engine=22.30s stages=[0:22.30s]
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:54:02[0m [90m[serving_video.py:736][0m Video response received pre-encoded MP4 bytes: 0.00 ms
+INFO:     127.0.0.1:38058 - "POST /v1/videos/sync HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:54:02[0m [90m[helpers.py:1245][0m Video generation handler: OmniOpenAIServingVideo
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:54:02[0m [90m[serving_video.py:534][0m Boundary ratio parse: request=None gen_params=None
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:54:02[0m [90m[serving_video.py:590][0m Video sampling params: steps=8 guidance=1.0 guidance_2=None seed=0
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:54:24[0m [90m[stats.py:957][0m [OmniTiming] req=video_sync-8b5021e698aaf027-8dabf411 total=22.30s engine=22.30s stages=[0:22.30s]
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:54:24[0m [90m[serving_video.py:736][0m Video response received pre-encoded MP4 bytes: 0.00 ms
+INFO:     127.0.0.1:46056 - "POST /v1/videos/sync HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:54:24[0m [90m[helpers.py:1245][0m Video generation handler: OmniOpenAIServingVideo
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:54:24[0m [90m[serving_video.py:534][0m Boundary ratio parse: request=None gen_params=None
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:54:24[0m [90m[serving_video.py:590][0m Video sampling params: steps=8 guidance=1.0 guidance_2=None seed=1
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:54:47[0m [90m[stats.py:957][0m [OmniTiming] req=video_sync-80ffd5a645f8dc9b-acfdcd99 total=22.27s engine=22.27s stages=[0:22.27s]
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:54:47[0m [90m[serving_video.py:736][0m Video response received pre-encoded MP4 bytes: 0.00 ms
+INFO:     127.0.0.1:51572 - "POST /v1/videos/sync HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:54:47[0m [90m[helpers.py:1245][0m Video generation handler: OmniOpenAIServingVideo
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:54:47[0m [90m[serving_video.py:534][0m Boundary ratio parse: request=None gen_params=None
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:54:47[0m [90m[serving_video.py:590][0m Video sampling params: steps=8 guidance=1.0 guidance_2=None seed=1
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:55:09[0m [90m[stats.py:957][0m [OmniTiming] req=video_sync-a6e0cc11ac9fffb2-9994d911 total=22.28s engine=22.28s stages=[0:22.27s]
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:55:09[0m [90m[serving_video.py:736][0m Video response received pre-encoded MP4 bytes: 0.00 ms
+INFO:     127.0.0.1:55098 - "POST /v1/videos/sync HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:55:09[0m [90m[helpers.py:1245][0m Video generation handler: OmniOpenAIServingVideo
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:55:09[0m [90m[serving_video.py:534][0m Boundary ratio parse: request=None gen_params=None
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:55:09[0m [90m[serving_video.py:590][0m Video sampling params: steps=8 guidance=1.0 guidance_2=None seed=1
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:55:31[0m [90m[stats.py:957][0m [OmniTiming] req=video_sync-ad419e440794582c-bbf3e7c2 total=22.28s engine=22.28s stages=[0:22.28s]
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:55:31[0m [90m[serving_video.py:736][0m Video response received pre-encoded MP4 bytes: 0.00 ms
+INFO:     127.0.0.1:49482 - "POST /v1/videos/sync HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:55:31[0m [90m[helpers.py:1245][0m Video generation handler: OmniOpenAIServingVideo
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:55:31[0m [90m[serving_video.py:534][0m Boundary ratio parse: request=None gen_params=None
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:55:31[0m [90m[serving_video.py:590][0m Video sampling params: steps=8 guidance=1.0 guidance_2=None seed=1
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:55:53[0m [90m[stats.py:957][0m [OmniTiming] req=video_sync-a6ed220bc2030a23-b70f0eb3 total=22.26s engine=22.26s stages=[0:22.26s]
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:55:53[0m [90m[serving_video.py:736][0m Video response received pre-encoded MP4 bytes: 0.00 ms
+INFO:     127.0.0.1:34370 - "POST /v1/videos/sync HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:55:53[0m [90m[helpers.py:1245][0m Video generation handler: OmniOpenAIServingVideo
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:55:54[0m [90m[serving_video.py:534][0m Boundary ratio parse: request=None gen_params=None
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:55:54[0m [90m[serving_video.py:590][0m Video sampling params: steps=8 guidance=1.0 guidance_2=None seed=1
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:56:16[0m [90m[stats.py:957][0m [OmniTiming] req=video_sync-9134667ae072693d-8b0b4b6b total=22.25s engine=22.25s stages=[0:22.24s]
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:56:16[0m [90m[serving_video.py:736][0m Video response received pre-encoded MP4 bytes: 0.00 ms
+INFO:     127.0.0.1:53946 - "POST /v1/videos/sync HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:56:16[0m [90m[helpers.py:1245][0m Video generation handler: OmniOpenAIServingVideo
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:56:16[0m [90m[serving_video.py:534][0m Boundary ratio parse: request=None gen_params=None
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:56:16[0m [90m[serving_video.py:590][0m Video sampling params: steps=8 guidance=1.0 guidance_2=None seed=1
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:56:38[0m [90m[stats.py:957][0m [OmniTiming] req=video_sync-a2b537bcc8a169f1-9be8e64e total=22.25s engine=22.25s stages=[0:22.25s]
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:56:38[0m [90m[serving_video.py:736][0m Video response received pre-encoded MP4 bytes: 0.00 ms
+INFO:     127.0.0.1:56826 - "POST /v1/videos/sync HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:56:38[0m [90m[helpers.py:1245][0m Video generation handler: OmniOpenAIServingVideo
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:56:38[0m [90m[serving_video.py:534][0m Boundary ratio parse: request=None gen_params=None
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:56:38[0m [90m[serving_video.py:590][0m Video sampling params: steps=8 guidance=1.0 guidance_2=None seed=1
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:57:00[0m [90m[stats.py:957][0m [OmniTiming] req=video_sync-a0ceb6afbbe3f5c7-bfd37c0a total=22.26s engine=22.26s stages=[0:22.26s]
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:57:00[0m [90m[serving_video.py:736][0m Video response received pre-encoded MP4 bytes: 0.00 ms
+INFO:     127.0.0.1:48860 - "POST /v1/videos/sync HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:57:00[0m [90m[helpers.py:1245][0m Video generation handler: OmniOpenAIServingVideo
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:57:00[0m [90m[serving_video.py:534][0m Boundary ratio parse: request=None gen_params=None
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:57:00[0m [90m[serving_video.py:590][0m Video sampling params: steps=8 guidance=1.0 guidance_2=None seed=1
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:57:23[0m [90m[stats.py:957][0m [OmniTiming] req=video_sync-8c139f867c66be9a-98d9317f total=22.28s engine=22.28s stages=[0:22.27s]
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:57:23[0m [90m[serving_video.py:736][0m Video response received pre-encoded MP4 bytes: 0.00 ms
+INFO:     127.0.0.1:34700 - "POST /v1/videos/sync HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:57:23[0m [90m[helpers.py:1245][0m Video generation handler: OmniOpenAIServingVideo
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:57:23[0m [90m[serving_video.py:534][0m Boundary ratio parse: request=None gen_params=None
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:57:23[0m [90m[serving_video.py:590][0m Video sampling params: steps=8 guidance=1.0 guidance_2=None seed=1
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:57:45[0m [90m[stats.py:957][0m [OmniTiming] req=video_sync-91d3fba9677981c3-83f2399b total=22.26s engine=22.26s stages=[0:22.26s]
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:57:45[0m [90m[serving_video.py:736][0m Video response received pre-encoded MP4 bytes: 0.00 ms
+INFO:     127.0.0.1:59482 - "POST /v1/videos/sync HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:57:45[0m [90m[helpers.py:1245][0m Video generation handler: OmniOpenAIServingVideo
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:57:45[0m [90m[serving_video.py:534][0m Boundary ratio parse: request=None gen_params=None
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:57:45[0m [90m[serving_video.py:590][0m Video sampling params: steps=8 guidance=1.0 guidance_2=None seed=1
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:58:07[0m [90m[stats.py:957][0m [OmniTiming] req=video_sync-9f7115e9eb7e6e4a-9d7a1aac total=22.31s engine=22.31s stages=[0:22.31s]
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:58:07[0m [90m[serving_video.py:736][0m Video response received pre-encoded MP4 bytes: 0.00 ms
+INFO:     127.0.0.1:50684 - "POST /v1/videos/sync HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:58:07[0m [90m[helpers.py:1245][0m Video generation handler: OmniOpenAIServingVideo
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:58:07[0m [90m[serving_video.py:534][0m Boundary ratio parse: request=None gen_params=None
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:58:07[0m [90m[serving_video.py:590][0m Video sampling params: steps=8 guidance=1.0 guidance_2=None seed=1
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:58:30[0m [90m[stats.py:957][0m [OmniTiming] req=video_sync-99a61a5f5cfc25ce-b7294f73 total=22.29s engine=22.29s stages=[0:22.29s]
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:58:30[0m [90m[serving_video.py:736][0m Video response received pre-encoded MP4 bytes: 0.00 ms
+INFO:     127.0.0.1:52214 - "POST /v1/videos/sync HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:58:30[0m [90m[helpers.py:1245][0m Video generation handler: OmniOpenAIServingVideo
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:58:30[0m [90m[serving_video.py:534][0m Boundary ratio parse: request=None gen_params=None
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:58:30[0m [90m[serving_video.py:590][0m Video sampling params: steps=8 guidance=1.0 guidance_2=None seed=2
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:58:52[0m [90m[stats.py:957][0m [OmniTiming] req=video_sync-a74e922007d2abee-b29ca2ff total=22.28s engine=22.28s stages=[0:22.28s]
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:58:52[0m [90m[serving_video.py:736][0m Video response received pre-encoded MP4 bytes: 0.00 ms
+INFO:     127.0.0.1:37196 - "POST /v1/videos/sync HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:58:52[0m [90m[helpers.py:1245][0m Video generation handler: OmniOpenAIServingVideo
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:58:52[0m [90m[serving_video.py:534][0m Boundary ratio parse: request=None gen_params=None
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:58:52[0m [90m[serving_video.py:590][0m Video sampling params: steps=8 guidance=1.0 guidance_2=None seed=2
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:59:14[0m [90m[stats.py:957][0m [OmniTiming] req=video_sync-b1a65679a0dcfbd8-bff46bdd total=22.28s engine=22.28s stages=[0:22.27s]
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:59:14[0m [90m[serving_video.py:736][0m Video response received pre-encoded MP4 bytes: 0.00 ms
+INFO:     127.0.0.1:47996 - "POST /v1/videos/sync HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:59:14[0m [90m[helpers.py:1245][0m Video generation handler: OmniOpenAIServingVideo
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:59:14[0m [90m[serving_video.py:534][0m Boundary ratio parse: request=None gen_params=None
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:59:14[0m [90m[serving_video.py:590][0m Video sampling params: steps=8 guidance=1.0 guidance_2=None seed=2
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:59:36[0m [90m[stats.py:957][0m [OmniTiming] req=video_sync-a587b9cd4cfd7216-b54eebe8 total=22.28s engine=22.28s stages=[0:22.28s]
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:59:36[0m [90m[serving_video.py:736][0m Video response received pre-encoded MP4 bytes: 0.00 ms
+INFO:     127.0.0.1:40050 - "POST /v1/videos/sync HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:59:37[0m [90m[helpers.py:1245][0m Video generation handler: OmniOpenAIServingVideo
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:59:37[0m [90m[serving_video.py:534][0m Boundary ratio parse: request=None gen_params=None
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:59:37[0m [90m[serving_video.py:590][0m Video sampling params: steps=8 guidance=1.0 guidance_2=None seed=2
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:59:59[0m [90m[stats.py:957][0m [OmniTiming] req=video_sync-ae81aeea5a57412b-8fd1e65d total=22.29s engine=22.29s stages=[0:22.28s]
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:59:59[0m [90m[serving_video.py:736][0m Video response received pre-encoded MP4 bytes: 0.00 ms
+INFO:     127.0.0.1:57160 - "POST /v1/videos/sync HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:59:59[0m [90m[helpers.py:1245][0m Video generation handler: OmniOpenAIServingVideo
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:59:59[0m [90m[serving_video.py:534][0m Boundary ratio parse: request=None gen_params=None
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 22:59:59[0m [90m[serving_video.py:590][0m Video sampling params: steps=8 guidance=1.0 guidance_2=None seed=2
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:00:21[0m [90m[stats.py:957][0m [OmniTiming] req=video_sync-a79def15864438b8-a07b11d5 total=22.28s engine=22.28s stages=[0:22.28s]
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:00:21[0m [90m[serving_video.py:736][0m Video response received pre-encoded MP4 bytes: 0.00 ms
+INFO:     127.0.0.1:60008 - "POST /v1/videos/sync HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:00:21[0m [90m[helpers.py:1245][0m Video generation handler: OmniOpenAIServingVideo
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:00:21[0m [90m[serving_video.py:534][0m Boundary ratio parse: request=None gen_params=None
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:00:21[0m [90m[serving_video.py:590][0m Video sampling params: steps=8 guidance=1.0 guidance_2=None seed=2
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:00:43[0m [90m[stats.py:957][0m [OmniTiming] req=video_sync-a3661fa994fdb03c-9368c16d total=22.25s engine=22.25s stages=[0:22.25s]
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:00:43[0m [90m[serving_video.py:736][0m Video response received pre-encoded MP4 bytes: 0.00 ms
+INFO:     127.0.0.1:34680 - "POST /v1/videos/sync HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:00:43[0m [90m[helpers.py:1245][0m Video generation handler: OmniOpenAIServingVideo
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:00:43[0m [90m[serving_video.py:534][0m Boundary ratio parse: request=None gen_params=None
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:00:43[0m [90m[serving_video.py:590][0m Video sampling params: steps=8 guidance=1.0 guidance_2=None seed=2
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:01:06[0m [90m[stats.py:957][0m [OmniTiming] req=video_sync-8cd05a6fd9db44de-97978f65 total=22.26s engine=22.26s stages=[0:22.25s]
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:01:06[0m [90m[serving_video.py:736][0m Video response received pre-encoded MP4 bytes: 0.00 ms
+INFO:     127.0.0.1:44354 - "POST /v1/videos/sync HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:01:06[0m [90m[helpers.py:1245][0m Video generation handler: OmniOpenAIServingVideo
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:01:06[0m [90m[serving_video.py:534][0m Boundary ratio parse: request=None gen_params=None
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:01:06[0m [90m[serving_video.py:590][0m Video sampling params: steps=8 guidance=1.0 guidance_2=None seed=2
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:01:28[0m [90m[stats.py:957][0m [OmniTiming] req=video_sync-b7430aa2beea4400-b1e5f542 total=22.28s engine=22.28s stages=[0:22.28s]
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:01:28[0m [90m[serving_video.py:736][0m Video response received pre-encoded MP4 bytes: 0.00 ms
+INFO:     127.0.0.1:55330 - "POST /v1/videos/sync HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:01:28[0m [90m[helpers.py:1245][0m Video generation handler: OmniOpenAIServingVideo
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:01:28[0m [90m[serving_video.py:534][0m Boundary ratio parse: request=None gen_params=None
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:01:28[0m [90m[serving_video.py:590][0m Video sampling params: steps=8 guidance=1.0 guidance_2=None seed=2
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:01:50[0m [90m[stats.py:957][0m [OmniTiming] req=video_sync-b3ddab60e8329202-94ddd72a total=22.29s engine=22.29s stages=[0:22.29s]
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:01:50[0m [90m[serving_video.py:736][0m Video response received pre-encoded MP4 bytes: 0.00 ms
+INFO:     127.0.0.1:52982 - "POST /v1/videos/sync HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:01:50[0m [90m[helpers.py:1245][0m Video generation handler: OmniOpenAIServingVideo
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:01:50[0m [90m[serving_video.py:534][0m Boundary ratio parse: request=None gen_params=None
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:01:50[0m [90m[serving_video.py:590][0m Video sampling params: steps=8 guidance=1.0 guidance_2=None seed=2
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:02:13[0m [90m[stats.py:957][0m [OmniTiming] req=video_sync-bbd765553cfe16d1-8f635b12 total=22.32s engine=22.32s stages=[0:22.31s]
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:02:13[0m [90m[serving_video.py:736][0m Video response received pre-encoded MP4 bytes: 0.00 ms
+INFO:     127.0.0.1:48944 - "POST /v1/videos/sync HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:02:13[0m [90m[helpers.py:1245][0m Video generation handler: OmniOpenAIServingVideo
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:02:13[0m [90m[serving_video.py:534][0m Boundary ratio parse: request=None gen_params=None
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:02:13[0m [90m[serving_video.py:590][0m Video sampling params: steps=8 guidance=1.0 guidance_2=None seed=2
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:02:35[0m [90m[stats.py:957][0m [OmniTiming] req=video_sync-9365593e5fc2c1dd-a49f97ec total=22.29s engine=22.29s stages=[0:22.29s]
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:02:35[0m [90m[serving_video.py:736][0m Video response received pre-encoded MP4 bytes: 0.00 ms
+INFO:     127.0.0.1:58864 - "POST /v1/videos/sync HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:02:35[0m [90m[helpers.py:1245][0m Video generation handler: OmniOpenAIServingVideo
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:02:35[0m [90m[serving_video.py:534][0m Boundary ratio parse: request=None gen_params=None
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:02:35[0m [90m[serving_video.py:590][0m Video sampling params: steps=8 guidance=1.0 guidance_2=None seed=3
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:02:57[0m [90m[stats.py:957][0m [OmniTiming] req=video_sync-a6c096f7a10d6a0f-821af7d2 total=22.28s engine=22.28s stages=[0:22.28s]
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:02:57[0m [90m[serving_video.py:736][0m Video response received pre-encoded MP4 bytes: 0.00 ms
+INFO:     127.0.0.1:47360 - "POST /v1/videos/sync HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:02:57[0m [90m[helpers.py:1245][0m Video generation handler: OmniOpenAIServingVideo
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:02:57[0m [90m[serving_video.py:534][0m Boundary ratio parse: request=None gen_params=None
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:02:57[0m [90m[serving_video.py:590][0m Video sampling params: steps=8 guidance=1.0 guidance_2=None seed=3
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:03:20[0m [90m[stats.py:957][0m [OmniTiming] req=video_sync-a9ea047436fdaaa7-8e56cc26 total=22.27s engine=22.27s stages=[0:22.27s]
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:03:20[0m [90m[serving_video.py:736][0m Video response received pre-encoded MP4 bytes: 0.00 ms
+INFO:     127.0.0.1:32914 - "POST /v1/videos/sync HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:03:20[0m [90m[helpers.py:1245][0m Video generation handler: OmniOpenAIServingVideo
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:03:20[0m [90m[serving_video.py:534][0m Boundary ratio parse: request=None gen_params=None
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:03:20[0m [90m[serving_video.py:590][0m Video sampling params: steps=8 guidance=1.0 guidance_2=None seed=3
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:03:42[0m [90m[stats.py:957][0m [OmniTiming] req=video_sync-b498d3427aad4bf6-8df3c55c total=22.27s engine=22.27s stages=[0:22.27s]
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:03:42[0m [90m[serving_video.py:736][0m Video response received pre-encoded MP4 bytes: 0.00 ms
+INFO:     127.0.0.1:52798 - "POST /v1/videos/sync HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:03:42[0m [90m[helpers.py:1245][0m Video generation handler: OmniOpenAIServingVideo
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:03:42[0m [90m[serving_video.py:534][0m Boundary ratio parse: request=None gen_params=None
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:03:42[0m [90m[serving_video.py:590][0m Video sampling params: steps=8 guidance=1.0 guidance_2=None seed=3
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:04:04[0m [90m[stats.py:957][0m [OmniTiming] req=video_sync-8bf3fe61ca6e6137-a7cc95ba total=22.27s engine=22.27s stages=[0:22.27s]
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:04:04[0m [90m[serving_video.py:736][0m Video response received pre-encoded MP4 bytes: 0.00 ms
+INFO:     127.0.0.1:49732 - "POST /v1/videos/sync HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:04:04[0m [90m[helpers.py:1245][0m Video generation handler: OmniOpenAIServingVideo
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:04:04[0m [90m[serving_video.py:534][0m Boundary ratio parse: request=None gen_params=None
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:04:04[0m [90m[serving_video.py:590][0m Video sampling params: steps=8 guidance=1.0 guidance_2=None seed=3
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:04:26[0m [90m[stats.py:957][0m [OmniTiming] req=video_sync-927fdf7c1d3af73f-9fc7ec97 total=22.32s engine=22.32s stages=[0:22.32s]
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:04:26[0m [90m[serving_video.py:736][0m Video response received pre-encoded MP4 bytes: 0.00 ms
+INFO:     127.0.0.1:60790 - "POST /v1/videos/sync HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:04:26[0m [90m[helpers.py:1245][0m Video generation handler: OmniOpenAIServingVideo
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:04:26[0m [90m[serving_video.py:534][0m Boundary ratio parse: request=None gen_params=None
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:04:26[0m [90m[serving_video.py:590][0m Video sampling params: steps=8 guidance=1.0 guidance_2=None seed=3
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:04:49[0m [90m[stats.py:957][0m [OmniTiming] req=video_sync-b4da775cbef81bfb-83992b31 total=22.27s engine=22.27s stages=[0:22.27s]
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:04:49[0m [90m[serving_video.py:736][0m Video response received pre-encoded MP4 bytes: 0.00 ms
+INFO:     127.0.0.1:48246 - "POST /v1/videos/sync HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:04:49[0m [90m[helpers.py:1245][0m Video generation handler: OmniOpenAIServingVideo
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:04:49[0m [90m[serving_video.py:534][0m Boundary ratio parse: request=None gen_params=None
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:04:49[0m [90m[serving_video.py:590][0m Video sampling params: steps=8 guidance=1.0 guidance_2=None seed=3
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:05:11[0m [90m[stats.py:957][0m [OmniTiming] req=video_sync-8c501251fa1f1052-a360eb2c total=22.25s engine=22.25s stages=[0:22.25s]
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:05:11[0m [90m[serving_video.py:736][0m Video response received pre-encoded MP4 bytes: 0.00 ms
+INFO:     127.0.0.1:47780 - "POST /v1/videos/sync HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:05:11[0m [90m[helpers.py:1245][0m Video generation handler: OmniOpenAIServingVideo
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:05:11[0m [90m[serving_video.py:534][0m Boundary ratio parse: request=None gen_params=None
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:05:11[0m [90m[serving_video.py:590][0m Video sampling params: steps=8 guidance=1.0 guidance_2=None seed=3
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:05:33[0m [90m[stats.py:957][0m [OmniTiming] req=video_sync-944d1a06bac23cf0-a2542ab1 total=22.29s engine=22.29s stages=[0:22.29s]
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:05:33[0m [90m[serving_video.py:736][0m Video response received pre-encoded MP4 bytes: 0.00 ms
+INFO:     127.0.0.1:56402 - "POST /v1/videos/sync HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:05:33[0m [90m[helpers.py:1245][0m Video generation handler: OmniOpenAIServingVideo
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:05:33[0m [90m[serving_video.py:534][0m Boundary ratio parse: request=None gen_params=None
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:05:33[0m [90m[serving_video.py:590][0m Video sampling params: steps=8 guidance=1.0 guidance_2=None seed=3
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:05:56[0m [90m[stats.py:957][0m [OmniTiming] req=video_sync-857818830bae3485-9c5dd6e7 total=22.27s engine=22.27s stages=[0:22.28s]
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:05:56[0m [90m[serving_video.py:736][0m Video response received pre-encoded MP4 bytes: 0.00 ms
+INFO:     127.0.0.1:46164 - "POST /v1/videos/sync HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:05:56[0m [90m[helpers.py:1245][0m Video generation handler: OmniOpenAIServingVideo
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:05:56[0m [90m[serving_video.py:534][0m Boundary ratio parse: request=None gen_params=None
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:05:56[0m [90m[serving_video.py:590][0m Video sampling params: steps=8 guidance=1.0 guidance_2=None seed=3
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:06:18[0m [90m[stats.py:957][0m [OmniTiming] req=video_sync-91286d031c9ffdff-8a073f81 total=22.32s engine=22.32s stages=[0:22.32s]
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:06:18[0m [90m[serving_video.py:736][0m Video response received pre-encoded MP4 bytes: 0.00 ms
+INFO:     127.0.0.1:39462 - "POST /v1/videos/sync HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:06:18[0m [90m[helpers.py:1245][0m Video generation handler: OmniOpenAIServingVideo
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:06:18[0m [90m[serving_video.py:534][0m Boundary ratio parse: request=None gen_params=None
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:06:18[0m [90m[serving_video.py:590][0m Video sampling params: steps=8 guidance=1.0 guidance_2=None seed=3
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:06:40[0m [90m[stats.py:957][0m [OmniTiming] req=video_sync-a2b14405d8de9d58-b97a44c8 total=22.30s engine=22.30s stages=[0:22.30s]
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:06:40[0m [90m[serving_video.py:736][0m Video response received pre-encoded MP4 bytes: 0.00 ms
+INFO:     127.0.0.1:42946 - "POST /v1/videos/sync HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:06:40[0m [90m[helpers.py:1245][0m Video generation handler: OmniOpenAIServingVideo
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:06:40[0m [90m[serving_video.py:534][0m Boundary ratio parse: request=None gen_params=None
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:06:40[0m [90m[serving_video.py:590][0m Video sampling params: steps=8 guidance=1.0 guidance_2=None seed=4
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:07:03[0m [90m[stats.py:957][0m [OmniTiming] req=video_sync-ab12558f033db94b-8ca11b40 total=22.29s engine=22.29s stages=[0:22.29s]
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:07:03[0m [90m[serving_video.py:736][0m Video response received pre-encoded MP4 bytes: 0.00 ms
+INFO:     127.0.0.1:47944 - "POST /v1/videos/sync HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:07:03[0m [90m[helpers.py:1245][0m Video generation handler: OmniOpenAIServingVideo
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:07:03[0m [90m[serving_video.py:534][0m Boundary ratio parse: request=None gen_params=None
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:07:03[0m [90m[serving_video.py:590][0m Video sampling params: steps=8 guidance=1.0 guidance_2=None seed=4
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:07:25[0m [90m[stats.py:957][0m [OmniTiming] req=video_sync-973b1267fc82b988-a68b3e33 total=22.27s engine=22.27s stages=[0:22.27s]
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:07:25[0m [90m[serving_video.py:736][0m Video response received pre-encoded MP4 bytes: 0.00 ms
+INFO:     127.0.0.1:50508 - "POST /v1/videos/sync HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:07:25[0m [90m[helpers.py:1245][0m Video generation handler: OmniOpenAIServingVideo
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:07:25[0m [90m[serving_video.py:534][0m Boundary ratio parse: request=None gen_params=None
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:07:25[0m [90m[serving_video.py:590][0m Video sampling params: steps=8 guidance=1.0 guidance_2=None seed=4
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:07:47[0m [90m[stats.py:957][0m [OmniTiming] req=video_sync-9322e26e384ccaa3-a3ef1197 total=22.28s engine=22.28s stages=[0:22.28s]
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:07:47[0m [90m[serving_video.py:736][0m Video response received pre-encoded MP4 bytes: 0.00 ms
+INFO:     127.0.0.1:47744 - "POST /v1/videos/sync HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:07:47[0m [90m[helpers.py:1245][0m Video generation handler: OmniOpenAIServingVideo
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:07:47[0m [90m[serving_video.py:534][0m Boundary ratio parse: request=None gen_params=None
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:07:47[0m [90m[serving_video.py:590][0m Video sampling params: steps=8 guidance=1.0 guidance_2=None seed=4
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:08:10[0m [90m[stats.py:957][0m [OmniTiming] req=video_sync-b5b3fd1e5c0bca02-9831d9d7 total=22.29s engine=22.29s stages=[0:22.28s]
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:08:10[0m [90m[serving_video.py:736][0m Video response received pre-encoded MP4 bytes: 0.00 ms
+INFO:     127.0.0.1:60024 - "POST /v1/videos/sync HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:08:10[0m [90m[helpers.py:1245][0m Video generation handler: OmniOpenAIServingVideo
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:08:10[0m [90m[serving_video.py:534][0m Boundary ratio parse: request=None gen_params=None
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:08:10[0m [90m[serving_video.py:590][0m Video sampling params: steps=8 guidance=1.0 guidance_2=None seed=4
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:08:32[0m [90m[stats.py:957][0m [OmniTiming] req=video_sync-b97031cef9c8935f-a9dcfc08 total=22.28s engine=22.28s stages=[0:22.27s]
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:08:32[0m [90m[serving_video.py:736][0m Video response received pre-encoded MP4 bytes: 0.00 ms
+INFO:     127.0.0.1:57380 - "POST /v1/videos/sync HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:08:32[0m [90m[helpers.py:1245][0m Video generation handler: OmniOpenAIServingVideo
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:08:32[0m [90m[serving_video.py:534][0m Boundary ratio parse: request=None gen_params=None
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:08:32[0m [90m[serving_video.py:590][0m Video sampling params: steps=8 guidance=1.0 guidance_2=None seed=4
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:08:54[0m [90m[stats.py:957][0m [OmniTiming] req=video_sync-88ff0bae9f16d404-a291e86f total=22.27s engine=22.27s stages=[0:22.27s]
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:08:54[0m [90m[serving_video.py:736][0m Video response received pre-encoded MP4 bytes: 0.00 ms
+INFO:     127.0.0.1:51502 - "POST /v1/videos/sync HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:08:54[0m [90m[helpers.py:1245][0m Video generation handler: OmniOpenAIServingVideo
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:08:54[0m [90m[serving_video.py:534][0m Boundary ratio parse: request=None gen_params=None
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:08:54[0m [90m[serving_video.py:590][0m Video sampling params: steps=8 guidance=1.0 guidance_2=None seed=4
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:09:16[0m [90m[stats.py:957][0m [OmniTiming] req=video_sync-85853fcfa6021428-a510dc6a total=22.26s engine=22.26s stages=[0:22.26s]
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:09:16[0m [90m[serving_video.py:736][0m Video response received pre-encoded MP4 bytes: 0.00 ms
+INFO:     127.0.0.1:48562 - "POST /v1/videos/sync HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:09:16[0m [90m[helpers.py:1245][0m Video generation handler: OmniOpenAIServingVideo
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:09:16[0m [90m[serving_video.py:534][0m Boundary ratio parse: request=None gen_params=None
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:09:16[0m [90m[serving_video.py:590][0m Video sampling params: steps=8 guidance=1.0 guidance_2=None seed=4
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:09:39[0m [90m[stats.py:957][0m [OmniTiming] req=video_sync-9b1752497129280e-b488ab72 total=22.26s engine=22.26s stages=[0:22.26s]
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:09:39[0m [90m[serving_video.py:736][0m Video response received pre-encoded MP4 bytes: 0.00 ms
+INFO:     127.0.0.1:35758 - "POST /v1/videos/sync HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:09:39[0m [90m[helpers.py:1245][0m Video generation handler: OmniOpenAIServingVideo
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:09:39[0m [90m[serving_video.py:534][0m Boundary ratio parse: request=None gen_params=None
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:09:39[0m [90m[serving_video.py:590][0m Video sampling params: steps=8 guidance=1.0 guidance_2=None seed=4
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:10:01[0m [90m[stats.py:957][0m [OmniTiming] req=video_sync-b823d60e9e4577e8-af9e33c5 total=22.26s engine=22.26s stages=[0:22.26s]
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:10:01[0m [90m[serving_video.py:736][0m Video response received pre-encoded MP4 bytes: 0.00 ms
+INFO:     127.0.0.1:32996 - "POST /v1/videos/sync HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:10:01[0m [90m[helpers.py:1245][0m Video generation handler: OmniOpenAIServingVideo
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:10:01[0m [90m[serving_video.py:534][0m Boundary ratio parse: request=None gen_params=None
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:10:01[0m [90m[serving_video.py:590][0m Video sampling params: steps=8 guidance=1.0 guidance_2=None seed=4
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:10:23[0m [90m[stats.py:957][0m [OmniTiming] req=video_sync-8f753df174253b86-b1faeed1 total=22.31s engine=22.31s stages=[0:22.30s]
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:10:23[0m [90m[serving_video.py:736][0m Video response received pre-encoded MP4 bytes: 0.00 ms
+INFO:     127.0.0.1:34024 - "POST /v1/videos/sync HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:10:23[0m [90m[helpers.py:1245][0m Video generation handler: OmniOpenAIServingVideo
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:10:23[0m [90m[serving_video.py:534][0m Boundary ratio parse: request=None gen_params=None
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:10:23[0m [90m[serving_video.py:590][0m Video sampling params: steps=8 guidance=1.0 guidance_2=None seed=4
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:10:46[0m [90m[stats.py:957][0m [OmniTiming] req=video_sync-aa3a71adcf568c85-a5e97eda total=22.32s engine=22.32s stages=[0:22.31s]
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:10:46[0m [90m[serving_video.py:736][0m Video response received pre-encoded MP4 bytes: 0.00 ms
+INFO:     127.0.0.1:40650 - "POST /v1/videos/sync HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55936 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55946 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50716 - "GET /health HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:29:18[0m [90m[helpers.py:1245][0m Video generation handler: OmniOpenAIServingVideo
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:29:18[0m [90m[serving_video.py:534][0m Boundary ratio parse: request=None gen_params=None
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:29:18[0m [90m[serving_video.py:590][0m Video sampling params: steps=8 guidance=1.0 guidance_2=None seed=42
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:29:42[0m [90m[stats.py:957][0m [OmniTiming] req=video_sync-8e3a390ed6c37aa9-8bd13a37 total=23.37s engine=23.37s stages=[0:23.37s]
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:29:42[0m [90m[serving_video.py:736][0m Video response received pre-encoded MP4 bytes: 0.00 ms
+INFO:     127.0.0.1:50726 - "POST /v1/videos/sync HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:29:42[0m [90m[launcher.py:256][0m [shutdown] API server: shutdown triggered
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:29:42[0m [90m[launcher.py:269][0m [shutdown] API server: stopping engine client mode=abort timeout=0.0s
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:29:42[0m [90m[omni_base.py:789][0m [AsyncOmni] Shutting down
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:29:42[0m [90m[omni_engine_base.py:992][0m [OmniEngine] Shutting down Orchestrator
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:29:42[0m [90m[orchestrator.py:817][0m [Orchestrator] Received shutdown signal
+[0;36m(APIServer pid=1242866)[0;0m [32mINFO[0m [90m12-15 23:29:42[0m [90m[orchestrator.py:4006][0m [Orchestrator] Shutting down all 1 client(s)
+[0;36m(DiffusionWorker_TP0 pid=1242892)[0;0m [32mINFO[0m [90m12-15 23:29:42[0m [90m[diffusion_worker.py:2309][0m Worker 0: Received shutdown message
+[0;36m(DiffusionWorker_TP1 pid=1242893)[0;0m [32mINFO[0m [90m12-15 23:29:42[0m [90m[diffusion_worker.py:2309][0m Worker 1: Received shutdown message
+[0;36m(DiffusionWorker_TP0 pid=1242892)[0;0m [32mINFO[0m [90m12-15 23:29:42[0m [90m[diffusion_worker.py:2333][0m event loop terminated.
+[0;36m(DiffusionWorker_TP1 pid=1242893)[0;0m [32mINFO[0m [90m12-15 23:29:42[0m [90m[diffusion_worker.py:2333][0m event loop terminated.
+[0;36m(DiffusionWorker_TP1 pid=1242893)[0;0m [32mINFO[0m [90m12-15 23:29:43[0m [90m[diffusion_worker.py:2416][0m Worker 1: Shutdown complete.
+[0;36m(DiffusionWorker_TP0 pid=1242892)[0;0m [32mINFO[0m [90m12-15 23:29:43[0m [90m[diffusion_worker.py:2416][0m Worker 0: Shutdown complete.

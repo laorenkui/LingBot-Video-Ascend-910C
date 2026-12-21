@@ -1,0 +1,1 @@
+ELF_GLIBC_GATE_PASS: 29/29 .so in /mnt/workspace/lingbot_video_comp/v30_work/LingBot-Video/src/native (AARCH64/ET_DYN, MAX_GLIBC<=2.34, MAX_GLIBCXX<=3.4.29, MAX_CXXABI<=1.3.13, MAX_GCC<=12.0.0, ZERO_RPATH, ZERO_IOS_BASE_RELOC, EXPORTS_VERIFIED(13 paths))

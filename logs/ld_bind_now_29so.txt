@@ -1,0 +1,1 @@
+LD_BIND_NOW_NO_PRELOAD_GATE_PASS: 29/29 .so loaded cleanly | beta_const_schema=OK

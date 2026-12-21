@@ -1,0 +1,2 @@
+model,dataset,metric,value
+lingbot-video-moe-dmd-30b-a3b,VBench-1.0-mini,vbench_total,0.814357

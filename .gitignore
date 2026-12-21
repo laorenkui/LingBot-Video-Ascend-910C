@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# C++ / Ascend C intermediate build outputs (note: src/native/*.so are intentionally tracked)
+kernels/**/build/
+*.o
+*.a
+*.obj
+*.pdb
+CMakeFiles/
+CMakeCache.txt
+
+# Runtime outputs & temporary media
+*.mp4
+*.avi
+*.mkv
+tmp/
+/tmp/
+
+# OS / IDE / Secrets
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.env
+*.pem
+*.key

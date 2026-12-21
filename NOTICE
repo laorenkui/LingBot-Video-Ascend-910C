@@ -1,0 +1,33 @@
+LingBot-Video-Ascend-910C
+Copyright (c) 2026 laorenkui
+
+This project is licensed under the Apache License, Version 2.0 (see LICENSE),
+except for the third-party components and headers listed below which retain
+their respective original copyright notices and license terms.
+
+================================================================================
+1. Huawei MindIE / Ascend FlashAttention Derived Headers (Mulan PSL v2)
+================================================================================
+The following six header files under `kernels/flash_attention/v134_fa_apex8/fa_src/`
+are derived from or incorporate code from Huawei MindIE and retain their original
+Mulan Permissive Software License, Version 2 (Mulan PSL v2) copyright headers
+(http://license.coscl.org.cn/MulanPSL2):
+
+  - kernels/flash_attention/v134_fa_apex8/fa_src/address_const.h
+  - kernels/flash_attention/v134_fa_apex8/fa_src/AddressMappingForwardOnline_l1d.h
+  - kernels/flash_attention/v134_fa_apex8/fa_src/AddressMappingVectorForwardOnline.h
+  - kernels/flash_attention/v134_fa_apex8/fa_src/CubeForward_l1d.h
+  - kernels/flash_attention/v134_fa_apex8/fa_src/matmul_const.h
+  - kernels/flash_attention/v134_fa_apex8/fa_src/VectorForward_l1d.h
+
+Copyright (c) Huawei Technologies Co., Ltd. 2025-2025. All rights reserved.
+Licensed under Mulan PSL v2.
+
+================================================================================
+2. External Compile-Time & Runtime Dependencies (Not Vendored)
+================================================================================
+- Huawei CANN / Ascend C Toolkit & Huawei CATLASS (https://gitcode.com/cann/catlass)
+- vLLM & vLLM-Omni (Apache License 2.0)
+- Robbyant/lingbot-video & robbyant/lingbot-video-moe-dmd-30b-a3b
+- Wan 2.1 3D VAE architecture (AutoencoderKLWan)
+- PyTorch & torch_npu
