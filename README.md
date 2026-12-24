@@ -6,6 +6,7 @@
 [![Third-Party](https://img.shields.io/badge/MindIE_FA_Headers-Mulan_PSL_v2-informational.svg)](NOTICE)
 [![Hardware](https://img.shields.io/badge/NPU-Huawei_Ascend_910C_(A3_Dual--Die)-red.svg)](#)
 [![Framework](https://img.shields.io/badge/Serving-vLLM--Omni_v0.34.0--a3-green.svg)](#)
+[![Award](https://img.shields.io/badge/Award-2nd_Prize_(Rank_%235_%2F_332_Teams)-gold.svg)](#2-end-to-end-benchmarks--quality-verification)
 [![Speedup](https://img.shields.io/badge/E2E_Speedup-5.89x_(135.74s_→_23.035s)-orange.svg)](#2-end-to-end-benchmarks--quality-verification)
 
 > **159 iterations of on-silicon Ascend 910C (A3) optimization** for the **Ascend Video Generation Model Optimization Challenge** (*昇腾视频生成大模型调优与 AI 创意应用大赛*).
@@ -51,7 +52,7 @@ Fixed official specification: `robbyant/lingbot-video-moe-dmd-30b-a3b`, `832×48
 | `v29_champ` | Hard-exported `TASK_QUEUE_ENABLE=2` + Pow2 `4.0/5.25` + SafeSlot v8 (`arena_beta`) + stripped dead SIO wrappers | **`23.0699 s`** | **`86.402596` (`23.071 s`, `5.88×`)** | `0.822563` (11-vid `seed=2`) PASS |
 | **`v30_champ` (Final Frozen)** | **`ENABLE_VAE_FULL_MIDBLOCK=1` zero-seam exact full-width `mid_block` 2-Die VAE** (seam PSNR `45.11 -> 56.07 dB`, `-1.32 GiB` peak HBM) + full `v29` stack | **`23.1515 s`** (`All-5: 23.1345 s`, **`5.86×`**) | **`86.38262` (`23.105 s`, `5.87×`, Final Review Release)** | **`0.814357`** (full 55-vid 5-seed live concurrent `EVAL_CARD=1` 16/16 dims, **`+0.024634`** above threshold) **PASS** |
 
-> **Transparency Note**: Local benchmarks were measured under `taskset -c 0-7` (8-core quota) with container-preset `TASK_QUEUE_ENABLE=1` on a 20-AICore `Ascend910_9362` card running bare `bash start.sh` (zero extra env vars), followed by 73 continuous videos (`17` perf/repeat + `55` VBench + `1` post-VBench survival check, peak RSS `12.78 GiB << 32 GiB`, idle HBM release `20.24 / 28.33 GiB`). All three final-day submissions (`v28` `86.424117`, `v29` `86.402596`, `v30` `86.38262`) passed automated online judging (`#10` / 332 teams on the final live leaderboard; official post-review `/ranking` awardee table pending announcement as of `2026-12-21`).
+> **Transparency Note**: Local benchmarks were measured under `taskset -c 0-7` (8-core quota) with container-preset `TASK_QUEUE_ENABLE=1` on a 20-AICore `Ascend910_9362` card running bare `bash start.sh` (zero extra env vars), followed by 73 continuous videos (`17` perf/repeat + `55` VBench + `1` post-VBench survival check, peak RSS `12.78 GiB << 32 GiB`, idle HBM release `20.24 / 28.33 GiB`). **Official Post-Review Result (Announced `2026-12-24`)**: **🥈 Second Prize — Rank `#5` / 332 Teams** (Submission ID `17876`, final frozen zero-seam `v30_champ`; prize: HUAWEI Mate 90 Pro 12GB+512GB). All three final-day submissions (`v28` `86.424117`, `v29` `86.402596`, `v30` `86.38262`) passed automated online judging, and our strict pure-BF16 compliance passed full manual review (rising from live `#10` to post-review `#5`).
 
 ### Visual Evidence (`v30_champ` Frozen Release)
 
